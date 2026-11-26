@@ -1471,6 +1471,8 @@ function load(){
   try{const h=decodeURIComponent(location.hash.slice(1));if(h&&(vis.find(m=>m.id===h)||h==='__cal'))ui.menu=h}catch(e){}
 }
 /* persist(): cloud2.js */
+function caretGet(el){try{if(el.matches('input,textarea'))return [el.selectionStart,el.selectionEnd];const s=getSelection();if(!s.rangeCount)return null;const r=s.getRangeAt(0),pre=document.createRange();pre.selectNodeContents(el);pre.setEnd(r.endContainer,r.endOffset);return [pre.toString().length]}catch(e){return null}}
+function caretSet(el,c){try{if(!c)return;if(el.matches('input,textarea')){el.setSelectionRange(c[0],c[1]);return}let n=c[0];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(n<=t.length){const r=document.createRange();r.setStart(t,n);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);return}n-=t.length}const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
 function changed(){dirty=true;paintSave();clearTimeout(saveT);saveT=setTimeout(persist,600)}
 function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();paintUndo()}
 function undo(){if(!hist.length)return;S=JSON.parse(hist.pop());changed();render();toast('한 단계 되돌렸습니다')}
@@ -1501,12 +1503,13 @@ function render(){
   if(ui.menu==='__perm'&&!can('perm'))ui.menu=vis[0]?vis[0].id:null;
   if(ui.edit&&!(can('edit')||can('menus')))ui.edit=false;
   document.documentElement.setAttribute('data-skin',(S.brand&&S.brand.skin)||'vivid');applyType();
-  const sy=window.scrollY;const fa=document.activeElement,fid=fa&&fa.id&&fa.id.indexOf('mt-')===0?fa.id:null,fs=fid&&fa.selectionStart!=null?[fa.selectionStart,fa.selectionEnd,fa.scrollTop]:null;
+  const sy=window.scrollY;ui.deferRender=false;const pa=document.activeElement&&document.activeElement.closest?document.activeElement.closest('[data-p]'):null,pp=pa?pa.dataset.p:null,pc=pp?caretGet(pa):null;const fa=document.activeElement,fid=fa&&fa.id&&fa.id.indexOf('mt-')===0?fa.id:null,fs=fid&&fa.selectionStart!=null?[fa.selectionStart,fa.selectionEnd,fa.scrollTop]:null;
   const locked=Cloud.on&&(Cloud.needSetup||!(Cloud.user&&Cloud.ready)||isPending()||!Cloud.versions[ui.vid]);
   $('#app').innerHTML=`<div class="site ${E()?'editing':''}">${header(locked?[]:vis)}${locked?'':verBanner()}${Cloud.local?`<div class="localbar">미리 써 보기 · 이 브라우저에만 저장됩니다. 오른쪽 위 이름을 눌러 다른 담당자로 바꿔 들어가면 따로 고치고 비교할 수 있습니다.${(window.firebase&&firebase.initializeApp)?' <button class="linkbtn" data-act="go-setup">Firebase 연결하기</button>':''}</div>`:''}<div class="syncnote" id="sync-note" hidden>다른 분이 고친 내용이 있습니다. 입력을 마치면 반영됩니다.</div><main class="${ui.anim?'enter':''}">${locked?gate():page()}</main>${locked?'':siteFooter(vis)}${E()?dock():''}${ui.panel==='menus'?menuDrawer():''}${ui.panel==='hist'?histPanel():''}</div>`;
   if(ui.pendingApply)showSyncNote(true);
   window.scrollTo(0,sy);ui.anim=false;setupHBar();
   {const id=fid||ui.mFocus;ui.mFocus=null;const x=id&&document.getElementById(id);if(x){x.focus({preventScroll:true});if(fs&&fid){try{x.setSelectionRange(fs[0],fs[1])}catch(e){}x.scrollTop=fs[2]}}if(ui.menu==='__cal')paintMtg()}
+  if(pp){const x=[...document.querySelectorAll('[data-p]')].find(n=>n.dataset.p===pp);if(x){x.focus({preventScroll:true});caretSet(x,pc)}}
   paintSave();paintUndo();
 }
 function header(vis){
@@ -1843,11 +1846,14 @@ function onSnap(q){
   if(!ui.vid||!Cloud.versions[ui.vid]){let last=null;try{last=localStorage.getItem(STORE+'-lastvid')}catch(e){}ui.vid=last&&Cloud.versions[last]?last:((personals()[0]||[])[0]||latestFinal()||null)}
   applyVersion(wasReady);
 }
+function isBusy(){const a=document.activeElement;return !!(a&&a.closest&&a.closest('[data-p],[data-mf],.modal'))}
+function renderSoft(){if(isBusy()){ui.deferRender=true;return}render()}
 function applyVersion(wasReady){
-  const v=Cloud.versions[ui.vid];if(!v){render();return}
+  const v=Cloud.versions[ui.vid];if(!v){renderSoft();return}
   const id='ver_'+ui.vid,r=v.data,b=Cloud.written[id],l=Cloud.loadedVid===ui.vid?verStr():undefined;
-  if(l!==undefined&&b!==undefined&&l!==b){render();return} // 내가 고치는 중: 내 것 유지 (곧 저장됨)
-  if(r===b&&Cloud.loadedVid===ui.vid){render();return}
+  if(l!==undefined&&r===l){Cloud.written[id]=r;renderSoft();return} // 방금 내가 저장한 내용이 돌아온 것
+  if(l!==undefined&&b!==undefined&&l!==b){renderSoft();return} // 내가 고치는 중: 내 것 유지 (곧 저장됨)
+  if(r===b&&Cloud.loadedVid===ui.vid){renderSoft();return}
   const busy=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('[data-p],.modal');
   const apply=()=>{S.menus=JSON.parse(r).menus||[];normAll();Cloud.loadedVid=ui.vid;render();Cloud.written[id]=verStr()};
   if(busy&&wasReady&&Cloud.loadedVid===ui.vid){ui.pendingApply=apply;showSyncNote(true);return}
@@ -2367,6 +2373,7 @@ document.addEventListener('click',e=>{
 });
 let focusSnap=null;
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-p]');if(el&&focusSnap!==el){focusSnap=el;snap()}});
+document.addEventListener('focusout',e=>{if(ui.deferRender)setTimeout(()=>{if(ui.deferRender&&!isBusy()){ui.deferRender=false;render()}},120);});
 document.addEventListener('focusout',e=>{const el=e.target.closest('[data-p]');if(el){focusSnap=null;if(ui.pendingApply){setTimeout(()=>{const a=document.activeElement;if(!(a&&a.closest&&a.closest('[data-p]')))applyPending()},60);return}if(el.dataset.rr||el.dataset.sync)render()}});
 document.addEventListener('change',e=>{const el=e.target;
   if(el.dataset&&el.dataset.msrc){const st=mergeState();let src=st.sources.slice();if(el.checked){if(!src.includes(el.dataset.msrc))src.push(el.dataset.msrc)}else src=src.filter(x=>x!==el.dataset.msrc);if(src.length<2){toast('비교하려면 2개 이상 골라야 합니다');render();return}st.sources=src;if(!src.includes(st.base))st.base=src[0];saveMerge(st);render();return}
