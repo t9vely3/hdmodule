@@ -1090,6 +1090,27 @@ select.pend{border-color:#E07B00!important;background:#FFF4DE!important}
  .cd{min-height:58px;padding:5px;align-items:center}.cd .cm{display:none}.cdot{display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--acc);color:#fff;font-size:10.5px;font-weight:700}
  .cw,.cwh{gap:4px}.calbox{padding:12px 10px}.cal-nav b{font-size:17px;min-width:100px}}
 @media (max-width:480px){.mf2{grid-template-columns:1fr}.cal-cnt{display:none}}
+
+/* 확정 표시 */
+.okmark.okx{display:inline-flex;align-items:center;gap:3px;padding-right:3px}
+.okmark.okx button{border:0;background:transparent;color:inherit;font-size:9.5px;width:15px;height:15px;border-radius:50%;padding:0;line-height:15px;cursor:pointer;opacity:.6}
+.okmark.okx button:hover{opacity:1;background:rgba(0,0,0,.08)}
+.okmark.okadd{color:var(--muted);background:transparent;border:1px dashed var(--line);cursor:pointer}
+.okmark.okadd:hover{color:var(--ok);border-color:var(--ok);background:var(--ok-s)}
+/* 카드 도구가 확정 표시를 가리지 않게 카드 위쪽 바깥으로 */
+.gcourse>.it-tools,.stop>.it-tools{top:-15px;right:10px}
+/* 끌어서 옮기기 */
+.it-tools .dgh{width:24px;height:24px;display:grid;place-items:center;border-radius:6px;font-size:14px;color:var(--muted);cursor:grab;user-select:none}
+.it-tools .dgh:hover{background:var(--surface2);color:var(--ink)}
+.it-tools .dgh:active{cursor:grabbing}
+.it-tools .mv{display:none}
+@media (pointer:coarse){.it-tools .mv{display:inline-block}.it-tools .dgh{display:none}}
+.dg-from{opacity:.35}
+.dragging .has-tools{transition:none}
+.dg-before{box-shadow:inset 0 3px 0 var(--acc),0 -2px 0 var(--acc)!important}
+.dg-after{box-shadow:inset 0 -3px 0 var(--acc),0 2px 0 var(--acc)!important}
+.dg-h.dg-before{box-shadow:inset 3px 0 0 var(--acc),-2px 0 0 var(--acc)!important}
+.dg-h.dg-after{box-shadow:inset -3px 0 0 var(--acc),2px 0 0 var(--acc)!important}
 </style>
 </head>
 <body>
@@ -1491,7 +1512,7 @@ function T(path,tag,cls,ph,opt){ // 편집 가능한 글자
   return `<${tag} class="${cls||''}" data-p="${path}" contenteditable="true" spellcheck="false" data-ph="${esc(ph||'입력')}"${opt.rr?' data-rr="1"':''}>${esc(v)}</${tag}>`;
 }
 function tools(arr,i,o){ if(!E())return ''; o=o||{};
-  return `<div class="it-tools">${o.nomove?'':`<button data-act="move" data-arr="${arr}" data-i="${i}" data-d="-1" title="위/앞으로" aria-label="위로">↑</button><button data-act="move" data-arr="${arr}" data-i="${i}" data-d="1" title="아래/뒤로" aria-label="아래로">↓</button>`}<button data-act="dup" data-arr="${arr}" data-i="${i}" title="복제" aria-label="복제">⧉</button><button class="del" data-act="del" data-arr="${arr}" data-i="${i}" title="삭제" aria-label="삭제">✕</button></div>`;}
+  return `<div class="it-tools">${o.nomove?'':`<span class="dgh" draggable="true" data-arr="${arr}" data-i="${i}" title="끌어서 옮기기" aria-label="끌어서 옮기기">⠿</span>`}${o.nomove?'':`<button class="mv" data-act="move" data-arr="${arr}" data-i="${i}" data-d="-1" title="위/앞으로" aria-label="위로">↑</button><button class="mv" data-act="move" data-arr="${arr}" data-i="${i}" data-d="1" title="아래/뒤로" aria-label="아래로">↓</button>`}<button data-act="dup" data-arr="${arr}" data-i="${i}" title="복제" aria-label="복제">⧉</button><button class="del" data-act="del" data-arr="${arr}" data-i="${i}" title="삭제" aria-label="삭제">✕</button></div>`;}
 function addBtn(arr,tpl,label,cls){return E()?`<button class="add ${cls||''}" data-act="add" data-arr="${arr}" data-tpl="${tpl}">＋ ${label}</button>`:''}
 function badgeTone(t){t=String(t);if(/폐지/.test(t))return 'b-drop';if(/추천|권장|잔존|존치/.test(t))return 'b-rec';if(/정규|연결/.test(t))return 'b-reg';if(/개편|통합|확장|흡수|재배치|확대/.test(t))return 'b-remake';return 'b-new'}
 
@@ -1647,7 +1668,7 @@ function bh(no,ey,titleHtml,subHtml,toolsHtml){
 }
 
 /* ---------- 공통 (강남 구성 유지 · 고급형) ---------- */
-function okMark(q,c){if(E())return `<button class="okmark ${c.ok?'':'off'}" data-act="toggle" data-p="${q}.ok" title="확정 표시 켜기/끄기">${c.ok?'확정':'미확정'}</button>`;return c.ok?'<span class="okmark">확정</span>':''}
+function okMark(q,c){if(E())return c.ok?`<span class="okmark okx">확정<button data-act="toggle" data-p="${q}.ok" title="확정 표시 떼기" aria-label="확정 표시 떼기">✕</button></span>`:`<button class="okmark okadd" data-act="toggle" data-p="${q}.ok" title="확정 표시 붙이기">+ 확정</button>`;return c.ok?'<span class="okmark">확정</span>':''}
 function num(s){const m=String(s==null?'':s).replace(/,/g,'').match(/[\d.]+/);return m?parseFloat(m[0]):NaN}
 function feeCalc(r){const mo=num(r.monthly),n=num(r.months);if(isNaN(mo)||isNaN(n))return null;return {man:mo*n,plus:/\+|α/.test(r.months)}}
 const won=man=>'₩'+Math.round(man*10000).toLocaleString('ko-KR');
@@ -2366,6 +2387,27 @@ function exportHTML(){
 }
 
 /* ================= 이벤트 ================= */
+const DG={src:null,tgt:null,after:false};
+const arrPat=a=>String(a).replace(/\.\d+/g,'.#');
+function dgItem(el){ // 끌어 놓을 수 있는 카드 찾기 (같은 종류 목록만)
+  let n=el&&el.closest?el.closest('.has-tools'):null;
+  while(n){const h=n.querySelector(':scope>.it-tools>.dgh');if(h&&arrPat(h.dataset.arr)===arrPat(DG.src.arr))return {el:n,arr:h.dataset.arr,i:+h.dataset.i};n=n.parentElement&&n.parentElement.closest('.has-tools')}
+  return null}
+function dgClear(){document.querySelectorAll('.dg-before,.dg-after,.dg-from').forEach(x=>x.classList.remove('dg-before','dg-after','dg-from'))}
+document.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('.dgh');if(!h||!E())return;
+  const card=h.closest('.has-tools');DG.src={arr:h.dataset.arr,i:+h.dataset.i};DG.tgt=null;
+  try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','move');if(card)e.dataTransfer.setDragImage(card,20,20)}catch(x){}
+  setTimeout(()=>{if(card)card.classList.add('dg-from');document.body.classList.add('dragging')},0)});
+document.addEventListener('dragover',e=>{if(!DG.src)return;const t=dgItem(e.target);if(!t)return;e.preventDefault();try{e.dataTransfer.dropEffect='move'}catch(x){}
+  const r=t.el.getBoundingClientRect();const sib=[...t.el.parentElement.children].find(x=>x!==t.el&&x.classList&&x.classList.contains('has-tools'));
+  const horiz=sib&&Math.abs(sib.getBoundingClientRect().top-r.top)<12;const after=horiz?e.clientX>r.left+r.width/2:e.clientY>r.top+r.height/2;
+  if(DG.tgt&&DG.tgt.el===t.el&&DG.after===after)return;document.querySelectorAll('.dg-before,.dg-after').forEach(x=>x.classList.remove('dg-before','dg-after'));
+  DG.tgt=t;DG.after=after;t.el.classList.add(after?'dg-after':'dg-before');t.el.classList.toggle('dg-h',!!horiz)});
+document.addEventListener('drop',e=>{if(!DG.src)return;e.preventDefault();const s=DG.src,t=DG.tgt,after=DG.after;DG.src=null;DG.tgt=null;dgClear();document.body.classList.remove('dragging');
+  if(!t)return;const A=getP(s.arr),B=getP(t.arr);if(!Array.isArray(A)||!Array.isArray(B))return;
+  let j=t.i+(after?1:0);if(A===B){if(j===s.i||j===s.i+1)return;}
+  snap();const item=A.splice(s.i,1)[0];if(A===B&&s.i<j)j--;B.splice(j,0,item);changed();render();toast('옮겼습니다')});
+document.addEventListener('dragend',()=>{DG.src=null;DG.tgt=null;dgClear();document.body.classList.remove('dragging')});
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(el){e.preventDefault();act(el);return}
