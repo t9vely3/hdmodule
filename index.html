@@ -1385,6 +1385,82 @@ html.cd-lock{overflow:hidden}
 .tt-sb{position:absolute;bottom:2px;right:2px;border:1px solid #C3CBD4;background:#fff;color:#8A94A3;font-size:9px;border-radius:4px;padding:0 4px;line-height:14px;cursor:pointer;opacity:0}
 .tt-e:hover .tt-sb{opacity:1}.tt-sb.on{background:#0B5E3B;border-color:#0B5E3B;color:#fff}
 .editing .tt-e{padding-bottom:16px}
+/* ===== 정리판 (표 맨 위 · 깔끔한 글씨) ===== */
+.ttwrap{padding-top:24px}
+.tt-tabs{gap:6px;margin-bottom:16px}
+.tt-tab{padding:7px 14px 7px 8px;font-size:13px;font-weight:600;border-color:#E3E7EC;letter-spacing:-.01em}
+.tt-tab .tt-no{width:20px;height:20px;font-size:10.5px}
+.tt-bar{margin-bottom:12px;align-items:center}
+.tt-title h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.tt-seg button{padding:6px 14px;font-size:12.5px}
+.tt-scroll{border:1px solid #CBD2DA;border-radius:10px;box-shadow:0 1px 2px rgba(14,18,34,.04)}
+.tt{font-size:12.5px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tt th,.tt td{border-right:1px solid #DCE1E7!important;border-bottom:1px solid #DCE1E7!important}
+.tt tbody tr td,.tt tbody tr th{border-bottom:1px solid #C9D0D8!important}
+.tt-m,.tt-d.b,.tt-c.b,.tt.one .tt-d.a,.tt.one .tt-c.a,.tt-corner,.tt-slot{border-right:1.5px solid #8F99A6!important}
+.tt-d.a,.tt-c.a{border-right:1px solid #DCE1E7!important}
+.tt thead tr:last-child th{border-bottom:1px solid #AEB7C2!important}
+.tt thead th{background:#F7F8FA!important}
+.tt-corner{font-size:12px;font-weight:600;color:#4B5563}
+.tt-m{padding:9px 6px 7px}
+.tt-m b{font-size:14px;font-weight:700;color:#1F2733}
+.tt-m small{font-size:10px;font-weight:400;color:#9AA3AF;margin-top:3px}
+.tt-yr{font-size:9.5px;font-weight:600;color:#7A8594;margin-bottom:1px}
+.tt-link{font-size:9.5px;padding:1px 7px;margin-top:3px}
+.tt-d{height:28px;padding:0 4px;font-size:11px!important;font-weight:600!important;color:#6B7684!important;letter-spacing:0}
+.tt-d.a{background:#FFFFFF!important}
+.tt-d.b{background:#F1F3F6!important}
+.tt-slot{padding:12px 14px;background:#FAFBFC!important}
+.tt-slot b{font-size:13px;font-weight:700;color:#1F2733}
+.tt-slot small{font-size:10.5px;color:#8A94A3;font-weight:400;margin-top:3px}
+.tt-c{height:60px;padding:8px 8px}
+.tt-c.b{background:#FAFBFC!important}
+.tt-e{padding:2px 0}
+.tt-e+.tt-e{border-top:1px solid #E6EAEE;margin-top:4px;padding-top:6px}
+.tt-t{font-weight:500;color:#222A35;font-size:12.5px;line-height:1.4}
+.tt-n{font-size:10.5px;color:#9AA3AF;font-weight:400;margin-top:1px}
+.tt-e.st{background:#E9F6EF!important;border-radius:6px;margin:0 -3px;padding:4px 6px}
+.tt-e.st+.tt-e,.tt-e+.tt-e.st{border-top:0;margin-top:5px;padding-top:4px}
+.tt-e.st .tt-t{color:#0E6B45;font-weight:600}
+.tt-e.st .tt-n{color:#5B8C72}
+.tt .tt-e.hl,.tt .tt-e.hov{background:#FFF1B8!important;border-radius:6px;margin:0 -3px;padding:4px 6px}
+.tt-under{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.tt-legend{gap:6px;margin:0}
+.tt-key{font-size:12px;color:#4B5563;font-weight:500;margin-right:10px}
+.tt-key i{background:#E9F6EF;border-color:#A8D9BD;border-radius:4px}
+.tt-lg-l{font-size:12px;font-weight:500;color:#8A94A3;margin-right:6px}
+.tt-chip{border:1px solid #E3E7EC;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;color:#374151;background:#fff}
+.tt-chip:hover{border-color:#9AA3AF;background:#fff}
+.tt-chip.on{background:#1F2733;border-color:#1F2733;color:#fff}
+.tt-where{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff;border:1px solid #E3E7EC;border-left:3px solid #E3C64A;border-radius:8px;padding:10px 14px;font-size:12.5px;margin:0}
+.tt-where>b{font-weight:700;color:#1F2733;margin-right:2px}
+.tt-wl{font-size:11px;font-weight:600;color:#8A94A3;margin-right:4px}
+.tt-where span b{font-weight:600}
+/* ===== 좁게 · 가운데 · 선 하나로 통일 (달만 구분) ===== */
+.tt-scroll{width:fit-content;max-width:100%;margin:0 auto}
+.tt-c{width:98px!important;min-width:98px!important;max-width:98px!important;height:52px;padding:6px 5px}
+.tt-d{width:98px}
+.tt-corner,.tt-slot{width:112px!important;min-width:112px!important;max-width:112px!important}
+.tt-slot{text-align:center!important;padding:10px 8px;background:#fff!important}
+.tt-slot b,.tt-slot small{text-align:center!important}
+.tt-slot small{font-size:10px;word-break:keep-all}
+.tt-t{font-size:12px}
+.tt-n{font-size:10px}
+.tt-m{padding:8px 4px 6px}
+.tt-m b{font-size:13.5px}
+.tt-m small{font-size:9.5px;white-space:normal;line-height:1.35;word-break:keep-all}
+/* 선: 전부 같은 색, 달 사이만 진하게 */
+.tt th,.tt td,.tt tbody tr td,.tt tbody tr th,.tt thead tr:last-child th,.tt-d.a,.tt-c.a{border-right:1px solid #DDE2E8!important;border-bottom:1px solid #DDE2E8!important}
+.tt-m,.tt-d.b,.tt-c.b,.tt.one .tt-d.a,.tt.one .tt-c.a,.tt-corner,.tt-slot{border-right:1.5px solid #7F8A98!important}
+.tt tbody tr:last-child td,.tt tbody tr:last-child th{border-bottom:0!important}
+.tt-scroll{border:1px solid #C5CCD5}
+/* 바탕: 칸은 모두 흰색, 머리줄만 연한 회색 */
+.tt-c,.tt-c.b,.tt-c.a,.tt-c.y,.tt-c.alt{background:#fff!important}
+.tt-c:hover,.tt-c.b:hover{background:#F7F9FB!important}
+.tt thead th,.tt-d.a,.tt-d.b,.tt-m.y,.tt-d.y,.tt-corner{background:#F6F7F9!important}
+.tt-c.fl{background-image:none}
+.tt-legend,.tt-where{justify-content:center}
+.tt-foot{text-align:center}
 </style>
 </head>
 <body>
@@ -2561,12 +2637,12 @@ function ttPage(m,p){
      <div class="tt-title">${E()?`<div class="tt-names">${T(q+'.name','span','tt-sname','탭 이름',{keep:1})}${T(q+'.full','h2','','학과 전체 이름',{keep:1})}</div><button class="tb-btn tt-ddel" data-act="tt-ddel" data-i="${di}">이 학과 지우기</button>`:`<h2>${esc(d.full||d.name)}</h2>`}</div>
      <div class="seg tt-seg" role="group" aria-label="반 고르기">${seg}</div>
    </div>
-   ${uniq.length?`<div class="tt-legend"><span class="tt-key"><i></i>시작 단계(1단계)</span><span class="tt-lg-l">과목</span>${chips}${hl?`<button class="tt-clear" data-act="tt-hl" data-t="">표시 끄기</button>`:''}</div>`:''}
-   ${where?`<div class="tt-where" style="--c:${col[ttBase(hl)]}"><b>${esc(hl)}</b> 열리는 때 ${where.length?where.join(''):'<span>없음</span>'}</div>`:''}
    <div class="tt-scroll" id="board" tabindex="0" aria-label="시간표, 좌우로 스크롤"><table class="tt ${hl?'has-hl':''} ${day!=='all'?'one':''}">
      <thead><tr><th class="tt-corner" rowspan="2">수업시간</th>${head1}</tr><tr>${head2}</tr></thead>
      <tbody>${body}</tbody></table></div>
    ${hbar()}
+   ${uniq.length?`<div class="tt-under"><div class="tt-legend"><span class="tt-key"><i></i>시작 단계(1단계)</span><span class="tt-lg-l">과목을 누르면 열리는 때가 표시됩니다</span>${chips}${hl?`<button class="tt-clear" data-act="tt-hl" data-t="">표시 끄기</button>`:''}</div>
+   ${where?`<div class="tt-where"><b>${esc(hl)}</b><span class="tt-wl">열리는 때</span>${where.length?where.join(''):'<span>없음</span>'}</div>`:''}</div>`:''}
    <p class="tt-foot">${T(p+'.footer','span','','아래 글',{keep:1})}</p></div>`;
 }
 
@@ -2614,7 +2690,7 @@ async function fileUpload(files,q,kind){
         IMGC[id]={thumb:m.thumb,full:m.full};arr.push(kind==='cur'?{id,type:'img',name,w:m.w,h:m.h}:{id,w:m.w,h:m.h,cap:''})}
       done++;changed();render()}
     catch(e){toast((e&&e.message)||'올리지 못했습니다')}}
-  if(done)toast(`${done}개를 넣었습니다`)}
+  if(done){clearTimeout(saveT);persist();toast(`${done}개를 넣고 저장했습니다`)}}
 function filePick(q,kind){const i=document.createElement('input');i.type='file';i.accept=kind==='cur'?'image/*,application/pdf,.pdf':'image/*';i.multiple=true;i.style.cssText='position:fixed;left:-9999px;opacity:0';
   i.onchange=()=>{const f=[...i.files];i.remove();fileUpload(f,q,kind)};document.body.appendChild(i);i.click()}
 /* 크게 보기 (커리큘럼·결과물 공통) */
