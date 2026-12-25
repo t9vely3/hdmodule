@@ -1131,6 +1131,260 @@ button.okmark{cursor:pointer}
 .dg-h.dg-after{box-shadow:inset -3px 0 0 var(--acc),3px 0 0 var(--acc)!important}
 .dg-end{outline:2px solid var(--acc);outline-offset:2px}
 #redo-btn:disabled,#undo-btn:disabled{opacity:.4;cursor:default}
+/* ===== 커리큘럼 · 결과물 ===== */
+.gcourse.has-cur{cursor:pointer}
+.gcourse.has-cur:hover{box-shadow:0 0 0 2px var(--acc),0 10px 26px -14px rgba(14,18,34,.35)}
+.gc-cur{display:flex;align-items:center;gap:7px;margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--surface2);font-size:12.5px;font-weight:700;color:var(--ink)}
+.gc-cur .gc-ci{display:inline-flex;width:16px;height:16px;color:var(--acc)}.gc-cur .gc-ci svg{width:16px;height:16px}
+.gc-cur b{font-size:11px;color:#fff;background:var(--acc);border-radius:999px;padding:0 7px;line-height:17px}
+.gc-cur .gc-go{margin-left:auto;font-size:16px;color:var(--muted)}
+.gcourse.has-cur:hover .gc-cur{background:color-mix(in srgb,var(--acc) 10%,var(--surface))}
+.gc-cured{margin-top:10px;padding-top:9px;border-top:1px solid var(--line2);display:flex;gap:8px;align-items:flex-start}
+.gm-l{flex:none;width:52px;font-size:11px;font-weight:700;color:var(--muted);padding-top:7px}
+.gc-files{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+.gc-file{position:relative;display:inline-flex}
+.gc-file>button:first-child{display:inline-flex;align-items:center;gap:6px;max-width:170px;border:1px solid var(--line2);background:var(--surface);border-radius:8px;padding:3px 22px 3px 3px;font-size:11.5px;color:var(--ink);cursor:zoom-in}
+.gc-file img,.gc-file i{width:28px;height:28px;border-radius:5px;object-fit:cover;flex:none;background:var(--surface2)}
+.gc-file i{display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:800;color:#fff;background:#D93025}
+.gc-file span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-fx{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:16px;height:16px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:9px;cursor:pointer}
+.gc-fx:hover{background:rgba(0,0,0,.08);color:var(--danger,#D33)}
+.gc-fadd{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:7px 10px;font-size:11.5px;cursor:pointer}
+.gc-fadd:hover{color:var(--acc);border-color:var(--acc)}
+.drop{outline:2px dashed var(--acc)!important;outline-offset:3px;border-radius:10px}
+/* 결과물 메뉴 */
+.wk-wrap{padding-top:30px;padding-bottom:70px}
+.wk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.wk-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.wk-chip i{width:9px;height:9px;border-radius:50%}
+.wk-chip b{font-size:11px;color:var(--muted);font-weight:700}
+.wk-chip.on{background:var(--hero,#0E1222);border-color:var(--hero,#0E1222);color:#fff}.wk-chip.on b{color:rgba(255,255,255,.7)}
+.wk-group{margin-bottom:40px}
+.wk-gh{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 0 16px;color:var(--ink)}
+.wk-gh i{width:12px;height:12px;border-radius:3px}
+.wk-course{margin-bottom:24px}
+.wk-ch{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.wk-ch b{font-size:15px;color:var(--ink)}.wk-ch span{font-size:12px;color:var(--muted)}
+.wk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.wk-item{margin:0;display:flex;flex-direction:column;gap:6px}
+.wk-img{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface2);cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.wk-img:hover{transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(14,18,34,.45)}
+.wk-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}.wk-img img.ok{opacity:1}
+.wk-x{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(14,18,34,.72);color:#fff;font-size:11px;line-height:26px;text-align:center;opacity:0;cursor:pointer}
+.wk-img:hover .wk-x{opacity:1}
+.wk-item figcaption{font-size:12.5px;color:var(--text);line-height:1.45}
+.wk-add{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.wk-add span{font-size:12.5px;font-weight:600}
+.wk-add:hover{color:var(--acc);border-color:var(--acc)}
+.wk-empty{color:var(--muted);font-size:14px;padding:40px 0;text-align:center}
+/* 크게 보기 */
+.lbx{position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,20,.93);display:flex;flex-direction:column;animation:lbxIn .18s ease}
+@keyframes lbxIn{from{opacity:0}to{opacity:1}}
+.lbx-top{display:flex;align-items:center;gap:14px;padding:14px 20px;color:#fff}
+.lbx-top b{font-size:15px}.lbx-top span{font-size:13px;color:rgba(255,255,255,.65)}
+.lbx-open{margin-left:auto;color:#fff;font-size:13px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;text-decoration:none}
+.lbx-c{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer}
+.lbx-open+.lbx-c{margin-left:0}
+.lbx-c:hover{background:rgba(255,255,255,.22)}
+.lbx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px}
+.lbx-stage img{max-width:min(1500px,100%);max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+.lbx-pdf{flex:1;max-width:1100px;height:100%;background:#fff;border-radius:6px;overflow:hidden}
+.lbx-pdf iframe{width:100%;height:100%;border:0}
+.lbx-wait{display:grid;place-items:center;height:100%;color:#555;font-size:14px}
+.lbx-cap{text-align:center;color:rgba(255,255,255,.85);font-size:14px;padding:10px 20px 0}
+.lbx-n{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lbx-n:hover{background:rgba(255,255,255,.24)}
+.lbx-strip{display:flex;justify-content:center;gap:6px;padding:14px;overflow-x:auto}
+.lbx-strip button{flex:none;width:56px;height:56px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#222;cursor:pointer;opacity:.55}
+.lbx-strip button.on{border-color:#fff;opacity:1}
+.lbx-strip img{width:100%;height:100%;object-fit:cover}
+.lbx-strip i{display:grid;place-items:center;height:100%;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#D93025}
+@media (max-width:700px){.lbx-n{width:38px;height:38px;font-size:20px}.lbx-stage{gap:6px;padding:0 6px}.wk-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+/* ===== 과정별 상세 창 ===== */
+.gc-cur .gc-sep{width:1px;height:12px;background:var(--line);display:inline-block;margin:0 3px}
+.gc-cur .gc-go{font-size:12px;font-weight:700;color:var(--acc)}
+.gc-manage{display:block;width:100%;margin-top:10px;border:1px dashed var(--line);background:transparent;border-radius:10px;padding:9px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.gc-manage span{font-weight:500}
+.gc-manage:hover{color:var(--acc);border-color:var(--acc)}
+html.cd-lock{overflow:hidden}
+#cd-root{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:28px}
+.cd-ov{position:absolute;inset:0;background:rgba(10,12,22,.62);backdrop-filter:blur(3px);animation:lbxIn .18s ease}
+.cd{position:relative;width:min(1180px,100%);height:min(92vh,1100px);background:var(--bg,#F1F3F7);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:cdIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes cdIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.cd-head{position:relative;background:var(--hero,#0E1222);color:#fff;padding:26px 32px 0;border-top:5px solid var(--sc)}
+.cd-st{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:.02em}
+.cd-st i{width:9px;height:9px;border-radius:3px;background:var(--sc)}
+.cd-head h2{font-size:28px;font-weight:800;letter-spacing:-.025em;margin:8px 0 4px}
+.cd-head p{font-size:13.5px;color:rgba(255,255,255,.6);margin:0 0 18px}
+.cd-x{position:absolute;top:20px;right:22px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer}
+.cd-x:hover{background:rgba(255,255,255,.2)}
+.cd-tabs{display:flex;gap:4px}
+.cd-tabs button{position:relative;border:0;background:transparent;color:rgba(255,255,255,.6);font-size:15px;font-weight:700;padding:12px 18px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.cd-tabs button b{font-size:11px;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:1px 8px}
+.cd-tabs button.on{color:#fff}
+.cd-tabs button.on::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--sc)}
+.cd-tabs button.on b{background:var(--sc)}
+.cd-body{flex:1;overflow:auto;padding:28px 32px 40px}
+.cd-doc{max-width:980px;margin:0 auto 22px}
+.cd-imgw{position:relative;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(14,18,34,.06),0 18px 40px -24px rgba(14,18,34,.35)}
+.cd-imgw img{display:block;width:100%;height:auto;min-height:120px;cursor:zoom-in;opacity:0;transition:opacity .25s}.cd-imgw img.ok{opacity:1}
+.cd-pdfh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cd-pdfh i{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:#D93025;border-radius:5px;padding:3px 6px}
+.cd-pdfh b{font-size:14px;color:var(--ink)}
+.cd-link{margin-left:auto;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.cd-pdf{height:78vh;max-height:900px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -24px rgba(14,18,34,.35)}
+.cd-pdf iframe{width:100%;height:100%;border:0}
+.cd-del{border:1px solid #F2C4C0;background:#fff;color:#B42318;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.cd-del.on-img{position:absolute;top:12px;right:12px}
+.cd-empty{text-align:center;color:var(--muted);font-size:14px;padding:70px 0}
+.cd-add{display:block;width:100%;max-width:980px;margin:0 auto;border:1.5px dashed var(--line);background:var(--surface);border-radius:14px;padding:22px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.cd-add span{font-weight:500;color:var(--muted);font-size:12.5px}
+.cd-add:hover{border-color:var(--acc);color:var(--acc)}
+@media (max-width:700px){#cd-root{padding:0}.cd{height:100%;border-radius:0}.cd-head{padding:20px 18px 0}.cd-head h2{font-size:22px}.cd-body{padding:18px}}
+/* ===== 학과별 시간표 ===== */
+.ttwrap{padding-top:28px;padding-bottom:64px}
+.tt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tt-tab{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 15px 8px 9px;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s,box-shadow .15s}
+.tt-tab:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line2))}
+.tt-tab .tt-no{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--surface2);color:var(--muted)}
+.tt-tab.on{background:var(--hero,#0E1222);border-color:var(--hero,#0E1222);color:#fff;box-shadow:0 6px 18px -8px rgba(14,18,34,.5)}
+.tt-tab.on .tt-no{background:var(--acc);color:#fff}
+.tt-addd{border-style:dashed;color:var(--muted);padding-left:15px}
+.tt-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.tt-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tt-title h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.tt-names{display:flex;flex-direction:column;gap:4px}
+.tt-sname{font-size:12px;color:var(--muted)}
+.tt-ddel{color:var(--danger,#D33)!important}
+.tt-seg{margin:0}
+.tt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.tt-lg-l{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
+.tt-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer}
+.tt-chip::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.tt-chip:hover,.tt-chip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.tt-chip.on{box-shadow:0 0 0 1px var(--c) inset}
+.tt-clear{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline}
+.tt-where{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:13px;color:var(--text);background:color-mix(in srgb,var(--c) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line2));border-left:4px solid var(--c);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.tt-where>b{color:var(--c);margin-right:4px}
+.tt-where span b{color:var(--ink)}
+.tt-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(14,18,34,.04),0 10px 30px -18px rgba(14,18,34,.25)}
+.tt{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12.5px}
+.tt th,.tt td{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.tt thead th{background:var(--surface2);color:var(--ink);font-weight:700;text-align:center}
+.tt-corner{position:sticky;left:0;z-index:3;width:118px;min-width:118px;font-size:12.5px;background:var(--surface2)!important;border-right:1px solid var(--line)!important}
+.tt-m{padding:10px 6px 8px;border-right:1px solid var(--line)!important;position:relative}
+.tt-m b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.tt-m small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px;white-space:nowrap}
+.tt-m.y,.tt-d.y{background:color-mix(in srgb,#2479E8 9%,var(--surface))!important}
+.tt-yr{display:inline-block;font-style:normal;font-size:10px;font-weight:700;color:#1F5FC2;background:#E1ECFD;border-radius:999px;padding:1px 7px;margin-bottom:3px}
+.tt-d{font-size:11px;font-weight:700!important;color:var(--muted)!important;padding:5px 4px;letter-spacing:.02em}
+.tt-d.b,.tt-c.b{border-right:1px solid var(--line)!important}
+.tt.one .tt-d.a,.tt.one .tt-c.a{border-right:1px solid var(--line)!important}
+.tt-slot{position:sticky;left:0;z-index:2;background:var(--surface)!important;text-align:left;padding:12px 12px;vertical-align:top;border-right:1px solid var(--line)!important;width:118px;min-width:118px;max-width:150px}
+.tt-slot b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.tt-slot small{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:4px;font-weight:500}
+.tt tbody tr:not(:last-child) td,.tt tbody tr:not(:last-child) th{border-bottom:1px solid var(--line)}
+.tt-c{vertical-align:top;padding:6px;width:112px;min-width:112px;max-width:132px;background:var(--surface);position:relative}
+.tt-c.alt{background:color-mix(in srgb,var(--surface2) 45%,var(--surface))}
+.tt-c.y{background:color-mix(in srgb,#2479E8 4%,var(--surface))}
+.tt-c>*+*{margin-top:4px}
+.tt-e{position:relative;display:flex;flex-direction:column;gap:1px;padding:5px 7px 5px 8px;border-radius:6px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border-left:3px solid var(--c);transition:opacity .15s,box-shadow .15s,background .15s}
+.tt-t{font-weight:700;color:var(--ink);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.tt-n{font-size:10.5px;color:var(--muted);font-weight:500;line-height:1.3}
+.tt.has-hl .tt-e:not(.hl){opacity:.28}
+.tt .tt-e.hl,.tt .tt-e.hov{background:var(--c);box-shadow:0 4px 12px -6px var(--c)}
+.tt .tt-e.hl .tt-t,.tt .tt-e.hl .tt-n,.tt .tt-e.hov .tt-t,.tt .tt-e.hov .tt-n{color:#fff}
+.tt-x{position:absolute;top:2px;right:2px;width:16px;height:16px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:9px;line-height:16px;padding:0;cursor:pointer;opacity:0}
+.tt-e:hover .tt-x{opacity:1}.tt-x:hover{background:rgba(0,0,0,.08);color:var(--danger,#D33)}
+.tt-plus{display:block;width:100%;border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:6px;font-size:12px;padding:2px 0;cursor:pointer;opacity:0;transition:opacity .15s}
+.tt-c:hover .tt-plus,.tt-c.empty .tt-plus{opacity:1}
+.tt-plus:hover{color:var(--acc);border-color:var(--acc)}
+.editing .tt-e .tt-t,.editing .tt-e .tt-n{padding-right:12px}
+.tt-foot{font-size:12px;color:var(--muted);margin-top:18px}
+@media (max-width:700px){.tt-corner,.tt-slot{width:88px;min-width:88px}.tt-c{width:100px;min-width:100px}.tt-title h2{font-size:19px}}
+.tt-seg{display:inline-flex;gap:0;background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:3px}
+.tt-seg button{flex:none;white-space:nowrap;border:0!important;background:transparent;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:none!important}
+.tt-seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(14,18,34,.12)!important}
+.tt-corner,.tt-slot{width:150px!important;min-width:150px!important;max-width:150px!important}
+.tt-slot small{word-break:keep-all}
+.head .menu button{padding:8px 7px;font-size:13px;letter-spacing:-.01em}
+.head .menu button.on::after{left:7px;right:7px}
+/* ===== 스프레드시트처럼 (색 없이) ===== */
+.tt-scroll{border-radius:6px;box-shadow:none;border:1px solid #CFD5DD}
+.tt{font-size:12.5px}
+.tt th,.tt td{border-right:1px solid #E1E5EA!important;border-bottom:1px solid #E1E5EA!important}
+.tt-m,.tt-d.b,.tt-c.b,.tt-corner,.tt-slot,.tt.one .tt-d.a,.tt.one .tt-c.a{border-right:1px solid #C9D0D8!important}
+.tt tbody tr td,.tt tbody tr th{border-bottom:1px solid #C9D0D8!important}
+.tt thead th{background:#F4F6F8!important;color:#1F2733}
+.tt-m{padding:8px 6px 6px}
+.tt-m b{font-size:13.5px;font-weight:700}
+.tt-m small{font-size:10px;color:#7A8594}
+.tt-d{background:#F9FAFB!important;color:#6B7684!important;font-size:10.5px;padding:4px}
+.tt-m.y,.tt-d.y{background:#F4F6F8!important}
+.tt-yr{background:none;color:#7A8594;padding:0;font-size:9.5px;font-weight:600}
+.tt-slot{background:#FAFBFC!important;padding:10px 12px}
+.tt-slot b{font-size:13px;font-weight:700}
+.tt-c,.tt-c.alt,.tt-c.y{background:#fff;padding:7px 9px}
+.tt-c>*+*{margin-top:0}
+.tt-e{background:none!important;border:0;border-radius:0;padding:3px 0;box-shadow:none!important}
+.tt-e+.tt-e{border-top:1px dashed #E1E5EA}
+.tt-t{font-weight:600;color:#1F2733}
+.tt-n{font-size:10.5px;color:#8A94A3}
+.tt.has-hl .tt-e:not(.hl){opacity:.35}
+.tt .tt-e.hl,.tt .tt-e.hov{background:#FFF4C2!important;margin:0 -9px;padding:3px 9px}
+.tt .tt-e.hl .tt-t,.tt .tt-e.hov .tt-t{color:#1F2733}
+.tt .tt-e.hl .tt-n,.tt .tt-e.hov .tt-n{color:#7A6A2A}
+.tt-c:hover{background:#F7F9FB}
+.tt-chip{border-radius:6px;font-weight:500;color:#3A4452}
+.tt-chip::before{display:none}
+.tt-chip:hover,.tt-chip.on{border-color:#1F2733;background:#fff;color:#1F2733}
+.tt-chip.on{background:#FFF4C2;border-color:#E3C64A;box-shadow:none}
+.tt-where{background:#FFFBEA;border:1px solid #F0E2A8;border-left:3px solid #E3C64A;border-radius:6px}
+.tt-where>b{color:#1F2733}
+.editing .tt-e{padding-right:14px}
+.tt-plus{border-radius:4px;margin-top:4px}
+/* ===== 칸 정렬 · 월수/화목 구분 ===== */
+.tt{table-layout:fixed}
+.tt-c{width:124px!important;min-width:124px!important;max-width:124px!important;text-align:center;vertical-align:middle;height:64px}
+.tt-d{width:124px}
+.tt-e{align-items:center}
+.tt .tt-e.hl,.tt .tt-e.hov{margin:0 -9px}
+.tt-slot{vertical-align:middle}
+.tt-slot b,.tt-slot small{text-align:left}
+.tt-m{vertical-align:middle}
+.tt-m small{white-space:normal;line-height:1.35}
+/* 달과 달 사이: 진한 선 */
+.tt-m,.tt-d.b,.tt-c.b{border-right:2px solid #9AA4B1!important}
+.tt.one .tt-d.a,.tt.one .tt-c.a{border-right:2px solid #9AA4B1!important}
+.tt-corner,.tt-slot{border-right:2px solid #9AA4B1!important}
+/* 한 달 안의 월수 | 화목: 점선 + 화목 칸 연한 바탕 */
+.tt-d.a,.tt-c.a{border-right:1px dashed #C3CAD3!important}
+.tt-c.b{background:#F8F9FB!important}
+.tt-c.b:hover{background:#F1F4F7!important}
+.tt-d{font-size:11px!important;font-weight:700!important;letter-spacing:.04em}
+.tt-d.a{background:#FFFFFF!important;color:#3A4452!important}
+.tt-d.b{background:#EEF1F5!important;color:#3A4452!important}
+/* ===== 선 진하게 · 1단계 배경 · 연동 ===== */
+.tt th,.tt td{border-right:1px solid #C3CBD4!important;border-bottom:1px solid #C3CBD4!important}
+.tt tbody tr td,.tt tbody tr th{border-bottom:1px solid #AEB7C2!important}
+.tt-m,.tt-d.b,.tt-c.b,.tt.one .tt-d.a,.tt.one .tt-c.a,.tt-corner,.tt-slot{border-right:2px solid #6F7A88!important}
+.tt-d.a,.tt-c.a{border-right:1px solid #C3CBD4!important}
+.tt thead tr:last-child th{border-bottom:1px solid #8E98A5!important}
+.tt-scroll{border:1px solid #8E98A5}
+.tt-e+.tt-e{border-top:1px solid #D3D9E0}
+.tt-e.st{background:#E3F4EA!important;margin:0 -9px;padding:3px 9px}
+.tt-e.st .tt-t{color:#0B5E3B}
+.tt-e.st .tt-n{color:#4E7D64}
+.tt .tt-e.hl,.tt .tt-e.hov{background:#FFF0A8!important}
+.tt-key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#3A4452;margin-right:14px;font-weight:600}
+.tt-key i{width:14px;height:14px;border-radius:3px;background:#E3F4EA;border:1px solid #9FD4B6}
+.tt-link{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:10px;font-weight:600;color:#1F5FC2;background:#E8F0FD;border-radius:999px;padding:2px 8px}
+.tt-link button{border:0;background:none;color:#B42318;font-size:10px;padding:0;cursor:pointer;text-decoration:underline}
+.tt-link.off{background:none;padding:0}.tt-link.off button{color:#1F5FC2}
+.tt-c.fl{background-image:linear-gradient(135deg,rgba(36,121,232,.035) 25%,transparent 25%,transparent 50%,rgba(36,121,232,.035) 50%,rgba(36,121,232,.035) 75%,transparent 75%);background-size:10px 10px}
+.tt-sb{position:absolute;bottom:2px;right:2px;border:1px solid #C3CBD4;background:#fff;color:#8A94A3;font-size:9px;border-radius:4px;padding:0 4px;line-height:14px;cursor:pointer;opacity:0}
+.tt-e:hover .tt-sb{opacity:1}.tt-sb.on{background:#0B5E3B;border-color:#0B5E3B;color:#fff}
+.editing .tt-e{padding-bottom:16px}
 </style>
 </head>
 <body>
@@ -1554,7 +1808,7 @@ function render(){
   const locked=Cloud.on&&(Cloud.needSetup||!(Cloud.user&&Cloud.ready)||isPending()||!Cloud.versions[ui.vid]);
   $('#app').innerHTML=`<div class="site ${E()?'editing':''}">${header(locked?[]:vis)}${locked?'':verBanner()}${Cloud.local?`<div class="localbar">미리 써 보기 · 이 브라우저에만 저장됩니다. 오른쪽 위 이름을 눌러 다른 담당자로 바꿔 들어가면 따로 고치고 비교할 수 있습니다.${(window.firebase&&firebase.initializeApp)?' <button class="linkbtn" data-act="go-setup">Firebase 연결하기</button>':''}</div>`:''}<div class="syncnote" id="sync-note" hidden>다른 분이 고친 내용이 있습니다. 입력을 마치면 반영됩니다.</div><main class="${ui.anim?'enter':''}">${locked?gate():page()}</main>${locked?'':siteFooter(vis)}${E()?dock():''}${ui.panel==='menus'?menuDrawer():''}${ui.panel==='hist'?histPanel():''}</div>`;
   if(ui.pendingApply)showSyncNote(true);
-  window.scrollTo(0,sy);ui.anim=false;setupHBar();
+  window.scrollTo(0,sy);ui.anim=false;setupHBar();imgHydrate();if(ui.cd)cdDraw();
   {const id=fid||ui.mFocus;ui.mFocus=null;const x=id&&document.getElementById(id);if(x){x.focus({preventScroll:true});if(fs&&fid){try{x.setSelectionRange(fs[0],fs[1])}catch(e){}x.scrollTop=fs[2]}}if(ui.menu==='__cal')paintMtg()}
   if(pp){const x=[...document.querySelectorAll('[data-p]')].find(n=>n.dataset.p===pp);if(x){x.focus({preventScroll:true});caretSet(x,pc)}}
   paintSave();paintUndo();
@@ -1613,7 +1867,7 @@ const menuName=m=>{const L=studioOf(m);return L?L.s.name:m.name};
 const menuColor=m=>{const L=studioOf(m);return L?L.s.color:m.color};
 function pageFor(sid){return S.menus.find(m=>m.type==='doc'&&m.studioId===sid)}
 function stripK(o){if(Array.isArray(o))o.forEach(stripK);else if(o&&typeof o==='object'){delete o._k;Object.values(o).forEach(stripK)}}
-function normAll(){ensureIds(S.menus);normNotes();const ri=rmIdx();if(ri<0)return;const st=S.menus[ri].studios;st.forEach(s=>{if(!s.id)s.id='s'+Math.random().toString(36).slice(2,8)});
+function normAll(){if(!S.ttSeeded){S.ttSeeded=1;if(!S.menus.some(m=>m.type==='timetable'))S.menus.push(TT_DEFAULT())}S.menus.forEach(m=>{if(m.type==='timetable')ttFix(m)});ensureIds(S.menus);normNotes();const ri=rmIdx();if(ri<0)return;const st=S.menus[ri].studios;st.forEach(s=>{if(!s.id)s.id='s'+Math.random().toString(36).slice(2,8)});
   S.menus.forEach(m=>{if(m.type==='doc'&&!m.studioId){const hit=st.find(s=>s.name===m.name);if(hit&&!pageFor(hit.id))m.studioId=hit.id}})}
 function blankSections(){const t=['개편 배경 & 한 장 요약','전체 모듈 맵','기존 수업 → 신규 전환 매핑','모듈별 상세 카드','취업분야별 추천 조합','기대효과 & 운영 포인트'];
   return t.map(x=>({title:x,sub:'',blocks:[{type:'callout',title:'',style:'info',text:'내용을 입력하세요'}]}))}
@@ -1683,6 +1937,7 @@ function page(){
   const m=S.menus[i],p='menus.'+i;
   if(m.type==='roadmap')return roadmap(m,p);
   if(m.type==='fees')return fees(m,p);
+  if(m.type==='timetable')return ttPage(m,p);
   return doc(m,p);
 }
 function glow(cols){const c=cols.filter(Boolean);return `--c1:${esc(c[0]||'#C29B48')};--c2:${esc(c[1]||c[0]||'#2E8BC7')};--c3:${esc(c[2]||'#7B68B5')}`}
@@ -1735,7 +1990,7 @@ function roadmap(m,p){
     const cs=s.courses.map((c,ci)=>{const cq=`${q}.courses.${ci}`;let g='';
       if(c.group&&c.group!==lastG)g=`<div class="g-grp">${esc(c.group)}</div>`;lastG=c.group;
       const notes=(c.notes||[]).map((n,ni)=>noteLi(cq+'.notes',ni,n)).join('');
-      return `${g}<div class="gcourse has-tools">${tools(q+'.courses',ci)}<div class="gc-t">${T(cq+'.title','span','','과정명',{keep:1})}${okMark(cq,c)}</div>${T(cq+'.old','div','g-old','기존 과정명 (선택)')}${T(cq+'.hours','div','gc-h','시수 (선택)')}${T(cq+'.desc','p','g-desc','설명')}${notes?`<ul class="g-notes">${notes}</ul>`:''}${E()?addBtn(cq+'.notes','note','줄 추가','inline'):''}${T(cq+'.memo','span','memo','메모 (선택)')}${E()?`<div class="ed-field"><span>구분</span>${T(cq+'.group','span','','구분 제목 (선택)',{rr:1})}</div>`:''}</div>`}).join('');
+      const hc=!E()&&((c.cur||[]).length||(c.work||[]).length);return `${g}<div class="gcourse has-tools ${hc?'has-cur':''}" ${hc?`data-act="cd-open" data-q="${cq}" role="button" tabindex="0" aria-label="${esc(c.title||'')} 커리큘럼·결과물 보기"`:''}>${tools(q+'.courses',ci)}<div class="gc-t">${T(cq+'.title','span','','과정명',{keep:1})}${okMark(cq,c)}</div>${T(cq+'.old','div','g-old','기존 과정명 (선택)')}${T(cq+'.hours','div','gc-h','시수 (선택)')}${T(cq+'.desc','p','g-desc','설명')}${notes?`<ul class="g-notes">${notes}</ul>`:''}${E()?addBtn(cq+'.notes','note','줄 추가','inline'):''}${T(cq+'.memo','span','memo','메모 (선택)')}${gcMedia(cq,c)}${E()?`<div class="ed-field"><span>구분</span>${T(cq+'.group','span','','구분 제목 (선택)',{rr:1})}</div>`:''}</div>`}).join('');
     return `<section class="gcol has-tools" style="--c:${esc(s.color)}">${tools(p+'.studios',si)}<div class="gch">${E()?`<input type="color" class="ccolor gcolor" aria-label="스튜디오 색" data-p="${q}.color" value="${esc(s.color)}">`:''}${(()=>{const pg=pageFor(s.id);return pg?`<button class="gch-link" data-act="studio-page" data-sid="${s.id}">설명자료 →</button>`:(E()&&can('menus')?`<button class="gch-link mk" data-act="studio-page" data-sid="${s.id}">＋ 학과 페이지 만들기</button>`:'')})()}<div class="gch-n">${T(q+'.name','span','','이름',{keep:1})}${T(q+'.sub','span','gch-s','부제')}</div>${T(q+'.badge','span','gch-b','안내 배지 (선택)')}${T(q+'.memo','span','memo','메모 (선택)')}</div><div class="gcb">${cs}${addBtn(q+'.courses','course','과정 추가')}</div></section>`}).join('');
   return `${hero(p,meta)}<div class="gwrap">
    <div class="gtitle">${T(p+'.boardTitle','h2','','보드 제목',{keep:1})}${T(p+'.boardSub','span','gsub','보드 설명')}${stg?'<div class="legend"><span><i class="lg-pin on"></i>확정</span><span><i class="lg-pin"></i>미확정</span></div>':''}<button class="cswitch ${stg?'on':''}" data-act="stage" role="switch" aria-checked="${stg}"><span class="kn" aria-hidden="true"></span>커리큘럼으로 보기</button>${Cloud.on&&!Cloud.needSetup&&Cloud.ready?`<div class="gchips">${verChips()}</div>`:''}</div>
@@ -2023,7 +2278,7 @@ function verBanner(){
 }
 
 /* ================= 통합 비교 ================= */
-const LBL={st:'상태',title:'이름',name:'이름',hours:'시수',desc:'설명',desc2:'보충 설명',old:'기존 과정명',memo:'메모',ok:'확정',sub:'부제',badge:'배지',color:'색',monthly:'월 수강료',months:'운영개월',totalH:'총시간',monthH:'월 시간',course:'과정명',text:'내용',t:'내용',s:'줄 모양',label:'라벨',kicker:'머리글',tag:'구분',group:'구분',footer:'하단 문구',boardTitle:'보드 제목',boardSub:'보드 설명',code:'코드',hrs:'시수',result:'결과물',todo:'확인 메모',from:'기존 과정',lead:'설명',concl:'결론',foot:'보충',note:'하단 안내',style:'모양',numbered:'번호 표시',k:'항목',v:'내용',tone:'색',pills:'툴',items:'항목',meta:'태그',kind:'형식',hero:'첫 화면',foundation:'파운데이션',studios:'스튜디오',courses:'과정',cards:'카드',sections:'섹션',blocks:'블록',groups:'분류',rows:'행',cols:'열',notes:'안내 줄'};
+const LBL={cur:'커리큘럼 파일',work:'결과물',cap:'설명',t:'과목',n:'메모',note:'시간대 메모',full:'학과 전체 이름',st:'상태',title:'이름',name:'이름',hours:'시수',desc:'설명',desc2:'보충 설명',old:'기존 과정명',memo:'메모',ok:'확정',sub:'부제',badge:'배지',color:'색',monthly:'월 수강료',months:'운영개월',totalH:'총시간',monthH:'월 시간',course:'과정명',text:'내용',t:'내용',s:'줄 모양',label:'라벨',kicker:'머리글',tag:'구분',group:'구분',footer:'하단 문구',boardTitle:'보드 제목',boardSub:'보드 설명',code:'코드',hrs:'시수',result:'결과물',todo:'확인 메모',from:'기존 과정',lead:'설명',concl:'결론',foot:'보충',note:'하단 안내',style:'모양',numbered:'번호 표시',k:'항목',v:'내용',tone:'색',pills:'툴',items:'항목',meta:'태그',kind:'형식',hero:'첫 화면',foundation:'파운데이션',studios:'스튜디오',courses:'과정',cards:'카드',sections:'섹션',blocks:'블록',groups:'분류',rows:'행',cols:'열',notes:'안내 줄'};
 const SKIPK=new Set(['_k','id','type','studioId','hiddenFor']);
 function ensureIds(x){if(Array.isArray(x)){x.forEach(o=>{if(o&&typeof o==='object'&&!Array.isArray(o)&&!o.id&&!o._k)o._k=Math.random().toString(36).slice(2,9);ensureIds(o)})}else if(x&&typeof x==='object')Object.keys(x).forEach(k=>{if(k!=='_k')ensureIds(x[k])})}
 const nameOf=o=>o&&(o.name||o.title||o.course||o.t||o.label||o.k||o.code||'');
@@ -2267,6 +2522,160 @@ function calPage(){
   </div></div></section>`;
 }
 
+const TT_DEFAULT=()=>Object.assign({id:'m-timetable'},JSON.parse(JSON.stringify({"type": "timetable", "name": "시간표", "color": "#2479E8", "hiddenFor": [], "kicker": "2027 학과별 시간표", "title": "학과별 수업 시간표", "desc": "27년 3월 ~ 28년 2월 · 3시간 격일제(월수 / 화목) · 09:30 / 13:00 / 16:00 / 19:00. 28년 1·2월은 3·4월 순서를 그대로 반복합니다.", "months": [{"m": "3월", "s": "개강 03-16(월) · 종강 04-12(월)", "y": 0}, {"m": "4월", "s": "개강 04-13(화) · 종강 05-12(수)", "y": 0}, {"m": "5월", "s": "개강 05-17(월) · 종강 06-11(금)", "y": 0}, {"m": "6월", "s": "개강 06-14(월) · 종강 07-09(금)", "y": 0}, {"m": "7월", "s": "개강 07-12(월) · 종강 08-09(월)", "y": 0}, {"m": "8월", "s": "개강 08-10(화) · 종강 09-07(화)", "y": 0}, {"m": "9월", "s": "개강 09-09(목) · 종강 10-13(수)", "y": 0}, {"m": "10월", "s": "개강 10-14(목) · 종강 11-10(수)", "y": 0}, {"m": "11월", "s": "개강 11-11(목) · 종강 12-08(수)", "y": 0}, {"m": "12월", "s": "개강 12-15(화) · 종강 01-11(월)", "y": 0}, {"m": "1월", "s": "28년도", "y": 1, "follow": 0, "fw": 0}, {"m": "2월", "s": "28년도", "y": 1, "follow": 1, "fw": 1}], "slots": [{"time": "09:30~12:30"}, {"time": "13:00~16:00"}, {"time": "16:00~19:00"}, {"time": "19:00~22:00"}], "depts": [{"name": "영상(유튜브)", "full": "영상컨텐츠 (유튜브영상)", "rows": [{"note": "영상편집-유크리(월수)", "cells": [{"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "영상편집 포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}]}, {"note": "영상편집-유크리(월수)", "cells": [{"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "AI 영상제작2", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}], "b": [{"t": "영상편집", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "AI 영상제작2", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}], "b": [{"t": "영상편집", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "AI 영상제작2", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}], "b": [{"t": "영상편집", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}], "b": [{"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}], "b": [{"t": "AI 영상제작2", "n": ""}]}]}, {"note": "", "cells": [{"a": [{"t": "유크리2", "n": "16:00~18:00"}], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [{"t": "유크리2", "n": "16:00~18:00"}], "b": []}, {"a": [], "b": []}]}, {"note": "영상편집-유크리(월수) · 영상편집-AI영상제작(화목)", "cells": [{"a": [{"t": "유튜브 크리에이터1", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "영상편집", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "AI 영상제작2", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "영상편집", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "AI 영상제작2", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "영상편집", "n": ""}]}, {"a": [{"t": "영상편집", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "AI 영상제작1", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 포폴", "n": ""}, {"t": "AI 영상제작2", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터1", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}]}, {"a": [{"t": "유튜브 크리에이터2", "n": ""}, {"t": "크몽", "n": ""}], "b": [{"t": "영상편집 실전+포폴", "n": ""}, {"t": "영상편집", "n": ""}]}]}]}, {"name": "모션(2D+3D)", "full": "영상컨텐츠 / 2D모션 + 3D모션", "rows": [{"note": "2D모션 · 3D모션", "cells": [{"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}]}, {"a": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 프로1", "n": ""}], "b": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}]}, {"a": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 프로2", "n": ""}], "b": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 프로1", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 프로2", "n": ""}]}, {"a": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}], "b": [{"t": "2D모션 비기너1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}]}, {"a": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}], "b": [{"t": "2D모션 비기너2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 프로1", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 프로2", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}]}]}, {"note": "2D모션 · 3D모션", "cells": [{"a": [{"t": "2D모션 프로1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 비기너1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 프로2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 비기너2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 프로1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 비기너1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 프로2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 비기너2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 프로1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 비기너1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 프로2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 비기너2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "모션포폴 (2D+3D)", "n": ""}]}]}, {"note": "", "cells": [{"a": [{"t": "시포디3", "n": "16:00~18:00"}], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [{"t": "시포디3", "n": "16:00~18:00"}], "b": []}, {"a": [], "b": []}]}, {"note": "2D모션 · 3D모션", "cells": [{"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}]}, {"a": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 프로1", "n": ""}], "b": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}]}, {"a": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 프로2", "n": ""}], "b": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 프로1", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 프로2", "n": ""}]}, {"a": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}], "b": [{"t": "2D모션 비기너1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}]}, {"a": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}], "b": [{"t": "2D모션 비기너2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 프로1", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 프로2", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}]}, {"a": [{"t": "2D모션 비기너1", "n": ""}, {"t": "3D모션 비기너1", "n": ""}], "b": [{"t": "2D모션 프로1", "n": ""}, {"t": "블렌더 오브젝트", "n": ""}]}, {"a": [{"t": "2D모션 비기너2", "n": ""}, {"t": "3D모션 비기너2", "n": ""}], "b": [{"t": "2D모션 프로2", "n": ""}, {"t": "블렌더 이펙트", "n": ""}]}]}]}, {"name": "스페이스", "full": "스페이스 / 2D공간 + 3D공간", "rows": [{"note": "2D도면1 · 제품-공간연출", "cells": [{"a": [{"t": "캐드2", "n": "09:30~11:30"}, {"t": "스케치업3", "n": "11:30~13:30"}], "b": []}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인1", "n": ""}], "b": [{"t": "공간연출1", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "제품디자인2", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "공간연출2", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "공간연출1", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "공간연출3", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "공간연출2", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "공간연출4", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "공간연출3", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "제품디자인1", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "공간연출4", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인2", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인1", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "공간연출1", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인2", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "공간연출2", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "공간연출1", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "공간연출3", "n": ""}]}, {"a": [{"t": "캐드2", "n": "09:30~11:30"}, {"t": "스케치업3", "n": "11:30~13:30"}], "b": []}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인1", "n": ""}], "b": [{"t": "공간연출1", "n": ""}]}]}, {"note": "", "cells": [{"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}, {"a": [{"t": "인테리어 포폴", "n": ""}], "b": [{"t": "AI 제품인테리어", "n": ""}]}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "2D도면1 · 제품-공간연출", "cells": [{"a": [{"t": "2D도면1", "n": ""}, {"t": "맥스2", "n": "20:00~22:00"}], "b": []}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "맥스3", "n": "20:00~22:00"}], "b": [{"t": "2D도면1", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인1", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "공간연출1", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "제품디자인2", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "공간연출2", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "공간연출1", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "공간연출3", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "공간연출2", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "공간연출4", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "공간연출3", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "제품디자인1", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "공간연출4", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인2", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "제품디자인1", "n": ""}], "b": [{"t": "2D도면2", "n": ""}, {"t": "공간연출1", "n": ""}]}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "제품디자인2", "n": ""}], "b": [{"t": "2D도면1", "n": ""}, {"t": "공간연출2", "n": ""}]}, {"a": [{"t": "2D도면1", "n": ""}, {"t": "맥스2", "n": "20:00~22:00"}], "b": []}, {"a": [{"t": "2D도면2", "n": ""}, {"t": "맥스3", "n": "20:00~22:00"}], "b": [{"t": "2D도면1", "n": ""}]}]}]}, {"name": "인터랙티브(웹)", "full": "인터랙티브 (웹)", "rows": [{"note": "피그마-AI바이브", "cells": [{"a": [{"t": "AI FIGMA1", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}]}, {"a": [{"t": "AI FIGMA2", "n": ""}], "b": [{"t": "AI바이브2", "n": ""}]}, {"a": [{"t": "AI바이브1", "n": ""}], "b": [{"t": "AI FIGMA1", "n": ""}]}, {"a": [{"t": "AI바이브2", "n": ""}], "b": [{"t": "AI FIGMA2", "n": ""}]}, {"a": [{"t": "AI FIGMA1", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}]}, {"a": [{"t": "AI FIGMA2", "n": ""}], "b": [{"t": "AI바이브2", "n": ""}]}, {"a": [{"t": "AI바이브1", "n": ""}], "b": [{"t": "AI FIGMA1", "n": ""}]}, {"a": [{"t": "AI바이브2", "n": ""}], "b": [{"t": "AI FIGMA2", "n": ""}]}, {"a": [{"t": "AI FIGMA1", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}]}, {"a": [{"t": "AI FIGMA2", "n": ""}], "b": [{"t": "AI바이브2", "n": ""}]}, {"a": [{"t": "AI FIGMA1", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}]}, {"a": [{"t": "AI FIGMA2", "n": ""}], "b": [{"t": "AI바이브2", "n": ""}]}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "", "cells": [{"a": [{"t": "바이브 (자연어)", "n": "18:00~20:00"}], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [{"t": "바이브 (자연어)", "n": "18:00~20:00"}], "b": []}, {"a": [], "b": []}]}, {"note": "피그마-AI바이브 · 포폴디렉터(고정) · 코딩포폴", "cells": [{"a": [{"t": "코딩포폴", "n": "18:00~22:00"}, {"t": "피그마2", "n": "20:00~22:00"}], "b": []}, {"a": [{"t": "AI FIGMA1", "n": ""}, {"t": "코딩포폴", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}, {"t": "퍼스널브랜딩 (구 포폴디렉터)", "n": ""}]}, {"a": [{"t": "AI FIGMA2", "n": ""}, {"t": "코딩포폴", "n": ""}], "b": [{"t": "AI바이브2", "n": ""}]}, {"a": [{"t": "AI바이브1", "n": ""}, {"t": "코딩포폴", "n": "마지막 수업"}], "b": [{"t": "AI FIGMA1", "n": ""}, {"t": "퍼스널브랜딩", "n": ""}]}, {"a": [{"t": "AI바이브2", "n": ""}], "b": [{"t": "AI FIGMA2", "n": ""}]}, {"a": [{"t": "AI FIGMA1", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}, {"t": "퍼스널브랜딩", "n": ""}]}, {"a": [{"t": "AI FIGMA2", "n": ""}], "b": [{"t": "AI바이브2", "n": ""}]}, {"a": [{"t": "AI바이브1", "n": ""}], "b": [{"t": "AI FIGMA1", "n": ""}, {"t": "퍼스널브랜딩", "n": ""}]}, {"a": [{"t": "AI바이브2", "n": ""}], "b": [{"t": "AI FIGMA2", "n": ""}]}, {"a": [{"t": "AI FIGMA1", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}, {"t": "퍼스널브랜딩", "n": ""}]}, {"a": [{"t": "코딩포폴", "n": "18:00~22:00"}, {"t": "피그마2", "n": "20:00~22:00"}], "b": []}, {"a": [{"t": "AI FIGMA1", "n": ""}, {"t": "코딩포폴", "n": ""}], "b": [{"t": "AI바이브1", "n": ""}, {"t": "퍼스널브랜딩 (구 포폴디렉터)", "n": ""}]}]}]}, {"name": "평일(AI)", "full": "평일 (AI)", "rows": [{"note": "프롬프트(고정) · 에이전트(고정)", "cells": [{"a": [{"t": "AI에이전트 (프로젝트)", "n": "09:30~11:30"}], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [{"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI에이전트 (프로젝트)", "n": "09:30~11:30"}], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [{"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}]}]}, {"note": "프롬프트(고정) · 에이전트(고정)", "cells": [{"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트 (프로젝트)", "n": "11:30~13:30"}], "b": []}, {"a": [{"t": "AI프롬프트1.2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트 (프로젝트)", "n": "11:30~13:30"}], "b": []}, {"a": [{"t": "AI프롬프트1.2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}]}, {"note": "", "cells": [{"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}, {"a": [], "b": [{"t": "AI프롬프트1.2", "n": ""}]}]}, {"note": "프롬프트(고정) · 에이전트(고정)", "cells": [{"a": [{"t": "AI프롬프트1.2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}], "b": [{"t": "AI에이전트1", "n": ""}]}, {"a": [{"t": "AI프롬프트1.2", "n": ""}, {"t": "AI에이전트1", "n": ""}], "b": [{"t": "AI에이전트2", "n": ""}]}]}]}, {"name": "시각편집디자인", "full": "시각편집디자인 (기초디자인)", "rows": [{"note": "포토-일러 · 편집포폴(고정)", "cells": [{"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터1", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터2", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "브랜딩디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "패키지디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터1", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터2", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "브랜딩디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "패키지디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터1", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터2", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터1", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터2", "n": ""}, {"t": "편집포폴", "n": ""}]}]}, {"note": "시각-브랜딩-패키지", "cells": [{"a": [{"t": "포토샵", "n": ""}], "b": [{"t": "일러스트", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}], "b": [{"t": "포토샵", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}], "b": [{"t": "일러스트", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}], "b": [{"t": "포토샵", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}], "b": [{"t": "일러스트", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}], "b": [{"t": "포토샵", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}], "b": [{"t": "일러스트", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}], "b": [{"t": "포토샵", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}], "b": [{"t": "일러스트", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}], "b": [{"t": "포토샵", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}], "b": [{"t": "일러스트", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}], "b": [{"t": "포토샵", "n": ""}]}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "시각-브랜딩-패키지 · 편집포폴(고정)", "cells": [{"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "브랜딩디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "패키지디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터1", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터2", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "브랜딩디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "패키지디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터1", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "시각마스터2", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "브랜딩디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "패키지디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "일러스트", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "브랜딩디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}, {"a": [{"t": "포토샵", "n": ""}, {"t": "편집포폴", "n": ""}], "b": [{"t": "패키지디자인", "n": ""}, {"t": "편집포폴", "n": ""}]}]}]}, {"name": "컨텐츠마케팅+자격증", "full": "컨텐츠 마케팅 + 자격증", "rows": [{"note": "브랜드 커뮤(고정)", "cells": [{"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "브랜드 커뮤(고정)", "cells": [{"a": [], "b": []}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [{"t": "브랜드 커뮤니케이션2", "n": ""}], "b": [{"t": "컴활", "n": "5주"}]}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}, {"a": [], "b": []}, {"a": [{"t": "브랜드 커뮤니케이션1", "n": ""}], "b": [{"t": "엑셀실무", "n": "3주"}]}]}]}, {"name": "전산회계세무", "full": "전산회계세무", "rows": [{"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "전산회계(고정)", "cells": [{"a": [], "b": []}, {"a": [{"t": "전산회계1급", "n": "월수금"}], "b": [{"t": "전산세무2급", "n": "화목금"}]}, {"a": [], "b": []}, {"a": [{"t": "전산회계1급", "n": "월수금"}], "b": [{"t": "전산세무2급", "n": "화목금"}]}, {"a": [], "b": []}, {"a": [{"t": "전산회계1급", "n": "월수금"}], "b": [{"t": "전산세무2급", "n": "화목금"}]}, {"a": [], "b": []}, {"a": [{"t": "전산회계1급", "n": "월수금"}], "b": [{"t": "전산세무2급", "n": "화목금"}]}, {"a": [], "b": []}, {"a": [{"t": "전산회계1급", "n": "월수금"}], "b": [{"t": "전산세무2급", "n": "화목금"}]}, {"a": [], "b": []}, {"a": [{"t": "전산회계1급", "n": "월수금"}], "b": [{"t": "전산세무2급", "n": "화목금"}]}]}]}, {"name": "실내건축자격증", "full": "실내건축자격증", "rows": [{"note": "실내건축(고정)", "cells": [{"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "실내건축(고정)", "cells": [{"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}]}, {"note": "실내건축(고정)", "cells": [{"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}, {"a": [{"t": "실내건축1 PO", "n": "격일"}], "b": [{"t": "실내건축2 PO", "n": "격일"}]}, {"a": [{"t": "실내건축2 PO", "n": "격일"}], "b": [{"t": "실내건축1 PO", "n": "격일"}]}]}]}, {"name": "아트웍(드로잉·웹툰)", "full": "아트웍 (드로잉, 웹툰)", "rows": [{"note": "컨셉아트&디드(고정)", "cells": [{"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}]}, {"note": "컨셉아트&디드(고정)", "cells": [{"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "컨셉아트&디드", "n": "격일"}], "b": [{"t": "AI래퍼런스", "n": "격일"}]}]}, {"note": "", "cells": [{"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}, {"a": [], "b": []}]}, {"note": "웹툰(고정) · 컨셉아트&디드(고정) · AI래퍼런스-AI캐릭터모델링", "cells": [{"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI래퍼런스", "n": "격일"}]}, {"a": [{"t": "웹툰 어시스트", "n": "격일"}], "b": [{"t": "컨셉아트&디드", "n": "격일"}, {"t": "AI 3D 캐릭터 모델링", "n": "격일"}]}]}]}], "footer": "SBS Academy · 홍대지점"})));
+/* ================= 학과별 시간표 ================= */
+const TT_PAL=['#5B5BD6','#0E9F87','#E07B00','#E0457B','#2479E8','#9B51E0','#3C9A3C','#B4690E','#0891B2','#64748B','#C2410C','#7C3AED'];
+const ttBase=t=>String(t||'').replace(/\s*\([^()]*\)/g,'').replace(/[\d.]+$/,'').trim()||'—';
+function ttColors(d){const map={};let n=0;d.rows.forEach(r=>r.cells.forEach(c=>['a','b'].forEach(k=>(c[k]||[]).forEach(e=>{const b=ttBase(e.t);if(!(b in map))map[b]=TT_PAL[n++%TT_PAL.length]}))));return map}
+const ttAutoStart=t=>/(^|[^\d.])1(\s*PO)?$/.test(String(t||'').replace(/\s*\([^()]*\)/g,'').trim());
+const ttIsStart=e=>e.s!=null?!!e.s:ttAutoStart(e.t);
+const ttSrc=(m,mi)=>{const f=m.months[mi]&&m.months[mi].follow;return (f!=null&&f!==''&&+f>=0&&+f<m.months.length&&+f!==mi)?+f:mi};
+function ttEmptyDept(m,name){return {name:name||'새 학과',full:name||'새 학과',rows:m.slots.map(()=>({note:'',cells:m.months.map(()=>({a:[],b:[]}))}))}}
+function ttFix(m){(m.depts||[]).forEach(d=>{while(d.rows.length<m.slots.length)d.rows.push({note:'',cells:[]});d.rows.forEach(r=>{while(r.cells.length<m.months.length)r.cells.push({a:[],b:[]});r.cells.forEach(c=>{c.a=c.a||[];c.b=c.b||[]})})})}
+function ttWhere(m,d,t){const out=[];m.months.forEach((mo,mi)=>{const hits=[],si2=ttSrc(m,mi);m.slots.forEach((s,si)=>{['a','b'].forEach(k=>{if((d.rows[si].cells[si2][k]||[]).some(e=>e.t===t))hits.push((k==='a'?'월수 ':'화목 ')+String(s.time).split('~')[0])})});if(hits.length)out.push(`<span><b>${esc((mo.y?'28년 ':'')+mo.m)}</b> ${esc(hits.join(', '))}</span>`)});return out}
+function ttPage(m,p){
+  ttFix(m);
+  const di=Math.max(0,Math.min(ui.ttD||0,m.depts.length-1)),d=m.depts[di],q=`${p}.depts.${di}`;
+  const day=ui.ttDay||'all',days=day==='all'?['a','b']:[day],col=ttColors(d),hl=ui.ttHl;
+  const tabs=m.depts.map((x,i)=>`<button class="tt-tab ${i===di?'on':''}" data-act="tt-dept" data-i="${i}" aria-pressed="${i===di}"><span class="tt-no">${i+1}</span>${esc(x.name||'학과')}</button>`).join('')+(E()?`<button class="tt-tab tt-addd" data-act="tt-dadd">＋ 학과 추가</button>`:'');
+  const seg=[['all','전체 보기'],['a','월수반'],['b','화목반']].map(([v,n])=>`<button class="${day===v?'on':''}" data-act="tt-day" data-v="${v}">${n}</button>`).join('');
+  const uniq=[];d.rows.forEach(r=>r.cells.forEach(c=>['a','b'].forEach(k=>(c[k]||[]).forEach(e=>{if(e.t&&!uniq.includes(e.t))uniq.push(e.t)}))));
+  const chips=uniq.map(t=>`<button class="tt-chip ${hl===t?'on':''}" style="--c:${col[ttBase(t)]}" data-act="tt-hl" data-t="${esc(t)}" data-k="${esc(t)}">${esc(t)}</button>`).join('');
+  const head1=m.months.map((mo,mi)=>{const sr=ttSrc(m,mi),fl=sr!==mi;
+    const link=fl?`<span class="tt-link">${esc(m.months[sr].m)}과 같게 자동${E()?`<button data-act="tt-unfollow" data-mi="${mi}" title="연동 풀고 따로 고치기">연동 풀기</button>`:''}</span>`:(E()&&mo.fw!=null&&mo.fw!==''?`<span class="tt-link off"><button data-act="tt-follow" data-mi="${mi}">${esc((m.months[+mo.fw]||{}).m||'')} 연동하기</button></span>`:'');
+    return `<th colspan="${days.length}" class="tt-m ${mo.y?'y':''}">${mo.y?'<i class="tt-yr">28년도</i>':''}${T(`${p}.months.${mi}.m`,'b','','달',{keep:1})}${T(`${p}.months.${mi}.s`,'small','','개강 · 종강')}${link}</th>`}).join('');
+  const head2=m.months.map((mo,mi)=>days.map(k=>`<th class="tt-d ${k} ${mo.y?'y':''} ${mi%2?'alt':''}">${k==='a'?'월수':'화목'}</th>`).join('')).join('');
+  const body=m.slots.map((s,si)=>{const r=d.rows[si],rq=`${q}.rows.${si}`;
+    return `<tr><th class="tt-slot" scope="row">${T(`${p}.slots.${si}.time`,'b','','시간',{keep:1})}${T(rq+'.note','small','','시간대 메모')}</th>${m.months.map((mo,mi)=>days.map(k=>{const sr=ttSrc(m,mi),c=r.cells[sr],cq=`${rq}.cells.${sr}.${k}`,list=c[k]||[];
+      return `<td class="tt-c ${k} ${mo.y?'y':''} ${sr!==mi?'fl':''} ${list.length?'':'empty'}">${list.map((e,ei)=>{const eq=`${cq}.${ei}`;
+        const st=ttIsStart(e);return `<div class="tt-e ${st?'st':''} ${hl&&hl===e.t?'hl':''}" data-k="${esc(e.t)}">${T(eq+'.t','span','tt-t','과목',{keep:1})}${T(eq+'.n','span','tt-n','메모')}${E()?`<button class="tt-sb ${st?'on':''}" data-act="tt-start" data-q="${eq}" title="시작 단계 표시 켜기/끄기">1단계</button>`:''}${E()?`<button class="tt-x" data-act="tt-del" data-q="${cq}" data-i="${ei}" title="이 과목 빼기" aria-label="이 과목 빼기">✕</button>`:''}</div>`}).join('')}${E()?`<button class="tt-plus" data-act="tt-add" data-q="${cq}" title="과목 넣기" aria-label="과목 넣기">＋</button>`:''}</td>`}).join('')).join('')}</tr>`}).join('');
+  const where=hl&&uniq.includes(hl)?ttWhere(m,d,hl):null;
+  return `${hero(p)}<div class="gwrap ttwrap">
+   <div class="tt-tabs" role="tablist" aria-label="학과">${tabs}</div>
+   <div class="tt-bar">
+     <div class="tt-title">${E()?`<div class="tt-names">${T(q+'.name','span','tt-sname','탭 이름',{keep:1})}${T(q+'.full','h2','','학과 전체 이름',{keep:1})}</div><button class="tb-btn tt-ddel" data-act="tt-ddel" data-i="${di}">이 학과 지우기</button>`:`<h2>${esc(d.full||d.name)}</h2>`}</div>
+     <div class="seg tt-seg" role="group" aria-label="반 고르기">${seg}</div>
+   </div>
+   ${uniq.length?`<div class="tt-legend"><span class="tt-key"><i></i>시작 단계(1단계)</span><span class="tt-lg-l">과목</span>${chips}${hl?`<button class="tt-clear" data-act="tt-hl" data-t="">표시 끄기</button>`:''}</div>`:''}
+   ${where?`<div class="tt-where" style="--c:${col[ttBase(hl)]}"><b>${esc(hl)}</b> 열리는 때 ${where.length?where.join(''):'<span>없음</span>'}</div>`:''}
+   <div class="tt-scroll" id="board" tabindex="0" aria-label="시간표, 좌우로 스크롤"><table class="tt ${hl?'has-hl':''} ${day!=='all'?'one':''}">
+     <thead><tr><th class="tt-corner" rowspan="2">수업시간</th>${head1}</tr><tr>${head2}</tr></thead>
+     <tbody>${body}</tbody></table></div>
+   ${hbar()}
+   <p class="tt-foot">${T(p+'.footer','span','','아래 글',{keep:1})}</p></div>`;
+}
+
+
+/* ================= 커리큘럼(이미지·PDF) · 결과물 ================= */
+const IMGC={},IMGW={};
+const PDF_PART=700000;
+function imgLoad(id){
+  if(IMGC[id])return Promise.resolve(IMGC[id]);if(IMGW[id])return IMGW[id];
+  const share=S.shareImgs&&S.shareImgs[id];if(share){IMGC[id]=share;return Promise.resolve(share)}
+  if(!Cloud.on||!Cloud.db)return Promise.resolve(null);
+  IMGW[id]=(async()=>{try{const s=await vdoc('img_'+id).get();const d=s.exists?s.data():null;if(!d)return null;
+    if(d.kind==='pdf'){const parts=[];for(let n=0;n<d.parts;n++){const p=await vdoc('img_'+id+'_'+n).get();parts.push(p.exists?p.data().d:'')}IMGC[id]={pdf:parts.join('')}}
+    else IMGC[id]={thumb:d.thumb,full:d.full};return IMGC[id]}catch(e){return null}finally{delete IMGW[id]}})();
+  return IMGW[id]}
+function imgHydrate(root){(root||document).querySelectorAll('img[data-img]:not([src])').forEach(el=>{const id=el.dataset.img,sz=el.dataset.sz||'thumb';
+  imgLoad(id).then(v=>{if(v&&el.isConnected&&(v[sz]||v.full)){el.src=v[sz]||v.full;el.classList.add('ok')}else if(el.isConnected)el.classList.add('miss')})})}
+function imgShrink(file,max,q){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{
+  const r=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.max(1,Math.round(im.naturalWidth*r)),h=Math.max(1,Math.round(im.naturalHeight*r));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(url);
+  let d=c.toDataURL('image/webp',q);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/jpeg',q);res({d,w,h})};
+  im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('이미지를 읽지 못했습니다'))};im.src=url})}
+async function imgMake(file,big){
+  let full=null;for(const [mx,q] of (big?[[2400,.86],[2000,.82],[1800,.78],[1600,.72],[1400,.66],[1200,.6]]:[[1800,.85],[1600,.8],[1400,.74],[1200,.68],[1000,.62],[800,.58]])){full=await imgShrink(file,mx,q);if(full.d.length<820000)break}
+  if(full.d.length>=820000)throw new Error('이미지가 너무 큽니다');
+  const th=await imgShrink(file,480,.74);return {full:full.d,thumb:th.d,w:full.w,h:full.h}}
+const fileData=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('파일을 읽지 못했습니다'));r.readAsDataURL(f)});
+async function fileUpload(files,q,kind){
+  let arr=getP(q);if(!Array.isArray(arr)){const ps=q.split('.'),k=ps.pop(),par=getP(ps.join('.'));if(!par)return;arr=par[k]=[]}
+  const ok=f=>/^image\//.test(f.type)||(kind==='cur'&&(f.type==='application/pdf'||/\.pdf$/i.test(f.name)));
+  files=[...files].filter(ok);if(!files.length){toast(kind==='cur'?'이미지나 PDF 파일만 올릴 수 있습니다':'이미지 파일만 올릴 수 있습니다');return}
+  snap();let n=0,done=0;
+  for(const f of files){n++;toast(`올리는 중 ${n}/${files.length}`);
+    try{const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name=String(f.name||'').slice(0,80);
+      if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){
+        if(f.size>20*1024*1024)throw new Error('PDF는 20MB까지 올릴 수 있습니다');
+        const d=await fileData(f);
+        if(SHARE||!Cloud.on){S.shareImgs=S.shareImgs||{};S.shareImgs[id]={pdf:d}}
+        else{const parts=Math.ceil(d.length/PDF_PART);for(let k=0;k<parts;k++){toast(`PDF 올리는 중 ${n}/${files.length} · ${Math.round(k/parts*100)}%`);await vdoc('img_'+id+'_'+k).set({kind:'pdfpart',d:d.slice(k*PDF_PART,(k+1)*PDF_PART)})}
+          await vdoc('img_'+id).set({kind:'pdf',parts,name,size:f.size,by:myName(),at:Date.now()})}
+        IMGC[id]={pdf:d};arr.push({id,type:'pdf',name})}
+      else{const m=await imgMake(f,kind==='cur');
+        if(SHARE||!Cloud.on){S.shareImgs=S.shareImgs||{};S.shareImgs[id]={thumb:m.thumb,full:m.full}}
+        else await vdoc('img_'+id).set({kind:'img',thumb:m.thumb,full:m.full,w:m.w,h:m.h,name,by:myName(),at:Date.now()});
+        IMGC[id]={thumb:m.thumb,full:m.full};arr.push(kind==='cur'?{id,type:'img',name,w:m.w,h:m.h}:{id,w:m.w,h:m.h,cap:''})}
+      done++;changed();render()}
+    catch(e){toast((e&&e.message)||'올리지 못했습니다')}}
+  if(done)toast(`${done}개를 넣었습니다`)}
+function filePick(q,kind){const i=document.createElement('input');i.type='file';i.accept=kind==='cur'?'image/*,application/pdf,.pdf':'image/*';i.multiple=true;i.style.cssText='position:fixed;left:-9999px;opacity:0';
+  i.onchange=()=>{const f=[...i.files];i.remove();fileUpload(f,q,kind)};document.body.appendChild(i);i.click()}
+/* 크게 보기 (커리큘럼·결과물 공통) */
+function mediaViewer(list,title,label,start){
+  if(!list.length)return;let cur=start||0;const urls=[];const ov=document.createElement('div');ov.className='lbx';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  const draw=()=>{const x=list[cur];const pdf=x.type==='pdf';
+    ov.innerHTML=`<div class="lbx-top"><b>${esc(title||'')}</b><span>${label} ${cur+1} / ${list.length}${x.name?' · '+esc(x.name):''}</span>${pdf?'<a class="lbx-open" target="_blank" rel="noopener">새 창으로 열기</a>':''}<button class="lbx-c" aria-label="닫기">✕</button></div>
+    <div class="lbx-stage">${list.length>1?'<button class="lbx-n p" aria-label="이전">‹</button>':''}${pdf?'<div class="lbx-pdf"><div class="lbx-wait">PDF 불러오는 중…</div></div>':`<img data-img="${x.id}" data-sz="full" alt="${label} ${cur+1}">`}${list.length>1?'<button class="lbx-n n" aria-label="다음">›</button>':''}</div>
+    ${x.cap?`<div class="lbx-cap">${esc(x.cap)}</div>`:''}
+    ${list.length>1?`<div class="lbx-strip">${list.map((y,j)=>`<button class="${j===cur?'on':''}" data-j="${j}" aria-label="${j+1}번">${y.type==='pdf'?'<i>PDF</i>':`<img data-img="${y.id}" data-sz="thumb" alt="">`}</button>`).join('')}</div>`:''}`;
+    imgHydrate(ov);
+    if(pdf)imgLoad(x.id).then(v=>{const box=ov.querySelector('.lbx-pdf');if(!box)return;if(!v||!v.pdf){box.innerHTML='<div class="lbx-wait">PDF를 불러오지 못했습니다</div>';return}
+      const b=atob(v.pdf.split(',')[1]||'');const u8=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u8[k]=b.charCodeAt(k);const url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));urls.push(url);
+      box.innerHTML=`<iframe src="${url}" title="${esc(x.name||'PDF')}"></iframe>`;const a=ov.querySelector('.lbx-open');if(a)a.href=url})};
+  const close=()=>{ov.remove();urls.forEach(u=>URL.revokeObjectURL(u));document.removeEventListener('keydown',key,true)};
+  const go=d=>{cur=(cur+d+list.length)%list.length;draw()};
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}};
+  ov.addEventListener('click',e=>{const t=e.target;if(t.closest('.lbx-c')||t===ov||t.classList.contains('lbx-stage'))return close();if(t.closest('.lbx-n.p'))return go(-1);if(t.closest('.lbx-n.n'))return go(1);const j=t.closest('[data-j]');if(j){cur=+j.dataset.j;draw()}});
+  document.addEventListener('keydown',key,true);document.body.appendChild(ov);draw();ov.querySelector('.lbx-c').focus()}
+function courseOf(q){const ps=q.split('.');ps.pop();return getP(ps.join('.'))||{}}
+/* 과정 카드 안: 커리큘럼 · 결과물 표시 */
+function gcMedia(cq,c){const nc=(c.cur||[]).length,nw=(c.work||[]).length;
+  if(!E())return (nc||nw)?`<div class="gc-cur"><span class="gc-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>${nc?`커리큘럼 <b>${nc}</b>`:''}${nc&&nw?'<i class="gc-sep"></i>':''}${nw?`결과물 <b>${nw}</b>`:''}<span class="gc-go">보기 ›</span></div>`:'';
+  return `<button class="gc-manage" data-act="cd-open" data-q="${cq}" data-drop="${cq}.cur">＋ 커리큘럼 · 결과물${nc||nw?` <span>(${nc} · ${nw})</span>`:''}</button>`}
+/* 과정별 상세 창: 위쪽 메뉴 [커리큘럼 | 결과물] */
+function cdInfo(q){const c=getP(q)||{};const m=q.match(/^menus\.(\d+)\.studios\.(\d+)\./);const st=m?((S.menus[+m[1]]||{}).studios||[])[+m[2]]:null;
+  return {c,st:st?{name:st.name,color:st.color}:{name:(q.includes('foundation')?'공통 파운데이션':''),color:'#5B6577'}}}
+function cdDraw(){
+  let root=document.getElementById('cd-root');
+  if(!ui.cd){if(root)root.remove();document.documentElement.classList.remove('cd-lock');return}
+  const {c,st}=cdInfo(ui.cd.q);if(!c||!c.title&&c.title!==''){ui.cd=null;return cdDraw()}
+  if(!root){root=document.createElement('div');root.id='cd-root';document.body.appendChild(root)}
+  document.documentElement.classList.add('cd-lock');
+  const tab=ui.cd.tab||'cur',q=ui.cd.q,cur=c.cur||[],wk=c.work||[];
+  let body='';
+  if(tab==='cur'){
+    body=cur.length?cur.map((x,i)=>`<section class="cd-doc">${x.type==='pdf'?`<div class="cd-pdfh"><i>PDF</i><b>${esc(x.name||'PDF')}</b><button class="cd-link" data-cdact="pdf-open" data-i="${i}">새 창으로 크게 보기</button>${E()?`<button class="cd-del" data-cdact="del" data-k="cur" data-i="${i}">빼기</button>`:''}</div><div class="cd-pdf" data-pdf="${x.id}"><div class="lbx-wait">PDF 불러오는 중…</div></div>`:`<div class="cd-imgw"><img data-img="${x.id}" data-sz="full" alt="커리큘럼 ${i+1}" data-cdact="zoom" data-k="cur" data-i="${i}">${E()?`<button class="cd-del on-img" data-cdact="del" data-k="cur" data-i="${i}">빼기</button>`:''}</div>`}</section>`).join('')
+      :`<div class="cd-empty">${E()?'아래 버튼으로 커리큘럼 이미지나 PDF를 올려 주세요.':'아직 올린 커리큘럼이 없습니다.'}</div>`;
+    if(E())body+=`<button class="cd-add" data-cdact="add" data-k="cur" data-drop="${q}.cur">＋ 커리큘럼 이미지 · PDF 올리기 <span>(끌어다 놓아도 됩니다)</span></button>`;
+  }else{
+    body=`<div class="wk-grid">${wk.map((x,i)=>`<figure class="wk-item"><button class="wk-img" data-cdact="zoom" data-k="work" data-i="${i}" aria-label="결과물 ${i+1} 크게 보기"><img data-img="${x.id}" data-sz="thumb" alt="">${E()?`<span class="wk-x" data-cdact="del" data-k="work" data-i="${i}" role="button" aria-label="빼기">✕</span>`:''}</button>${T(`${q}.work.${i}.cap`,'figcaption','','설명 (선택)')}</figure>`).join('')}${E()?`<button class="wk-add" data-cdact="add" data-k="work" data-drop="${q}.work">＋<span>결과물 올리기</span></button>`:''}</div>`;
+    if(!wk.length&&!E())body=`<div class="cd-empty">아직 올린 결과물이 없습니다.</div>`;
+  }
+  root.innerHTML=`<div class="cd-ov" data-cdact="close"></div><div class="cd" role="dialog" aria-modal="true" aria-label="${esc(c.title||'')}">
+    <div class="cd-head" style="--sc:${st.color||'#6E5CF6'}"><div class="cd-meta">${st.name?`<span class="cd-st"><i></i>${esc(st.name)}</span>`:''}<h2>${esc(c.title||'과정')}</h2><p>${[c.old,c.hours].filter(Boolean).map(esc).join(' · ')}</p></div><button class="cd-x" data-cdact="close" aria-label="닫기">✕</button>
+      <div class="cd-tabs" role="tablist"><button role="tab" class="${tab==='cur'?'on':''}" data-cdact="tab" data-k="cur" aria-selected="${tab==='cur'}">커리큘럼<b>${cur.length}</b></button><button role="tab" class="${tab==='work'?'on':''}" data-cdact="tab" data-k="work" aria-selected="${tab==='work'}">결과물<b>${wk.length}</b></button></div></div>
+    <div class="cd-body">${body}</div></div>`;
+  imgHydrate(root);
+  root.querySelectorAll('[data-pdf]').forEach(box=>imgLoad(box.dataset.pdf).then(v=>{if(!box.isConnected)return;if(!v||!v.pdf){box.innerHTML='<div class="lbx-wait">PDF를 불러오지 못했습니다</div>';return}box.innerHTML=`<iframe src="${pdfUrl(box.dataset.pdf,v.pdf)}" title="PDF"></iframe>`}));
+}
+const PDFU={};
+function pdfUrl(id,d){if(PDFU[id])return PDFU[id];const b=atob(d.split(',')[1]||'');const u8=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u8[k]=b.charCodeAt(k);return PDFU[id]=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}))}
+function cdOpen(q,tab){ui.cd={q,tab:tab||((getP(q)||{}).cur||[]).length||!((getP(q)||{}).work||[]).length?(tab||'cur'):'work'};cdDraw();const x=document.querySelector('#cd-root .cd-x');if(x)x.focus()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#cd-root [data-cdact]');if(!t)return;e.preventDefault();e.stopPropagation();
+  const a=t.dataset.cdact,q=ui.cd&&ui.cd.q;if(!q)return;const c=getP(q)||{};
+  if(a==='close'){ui.cd=null;cdDraw();return}
+  if(a==='tab'){ui.cd.tab=t.dataset.k;cdDraw();return}
+  if(a==='add'){filePick(q+'.'+t.dataset.k,t.dataset.k==='cur'?'cur':'work');return}
+  if(a==='del'){const arr=c[t.dataset.k];if(!Array.isArray(arr))return;snap();arr.splice(+t.dataset.i,1);changed();render();toast('뺐습니다 (되돌리기로 복구 가능)');return}
+  if(a==='zoom'){const k=t.dataset.k;const list=(c[k]||[]).filter(x=>x.type!=='pdf');const src=(c[k]||[])[+t.dataset.i];mediaViewer(list,c.title,k==='cur'?'커리큘럼':'결과물',Math.max(0,list.indexOf(src)));return}
+  if(a==='pdf-open'){const x=(c.cur||[])[+t.dataset.i];if(!x)return;imgLoad(x.id).then(v=>{if(v&&v.pdf)window.open(pdfUrl(x.id,v.pdf),'_blank')});return}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.cd&&!document.querySelector('.lbx')){e.preventDefault();ui.cd=null;cdDraw()}});
+async function mediaForShare(){const ids=new Set();const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){['cur','work'].forEach(k=>{if(Array.isArray(o[k]))o[k].forEach(x=>x&&x.id&&ids.add(x.id))});Object.values(o).forEach(walk)}};walk(S.menus);
+  const out={};for(const id of ids){const v=await imgLoad(id);if(v)out[id]=v}return out}
+
 /* ================= 모달 ================= */
 function modal(html,onMount){return new Promise(res=>{const root=$('#modal-root');root.innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
   const close=v=>{root.innerHTML='';res(v)};
@@ -2336,6 +2745,19 @@ async function act(el){
   case 'dd':ui.dd=!ui.dd;render();break;
   case 'theme':{const r=document.documentElement;const cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(THEME,n)}catch(e){}break}
   case 'undo':undo();break;
+  case 'cd-open':cdOpen(el.dataset.q);break;
+  case 'tt-dept':ui.ttD=+el.dataset.i;ui.ttHl=null;render();break;
+  case 'tt-day':ui.ttDay=el.dataset.v;render();break;
+  case 'tt-hl':{const t=el.dataset.t||null;ui.ttHl=ui.ttHl===t?null:t;render();break}
+  case 'tt-add':{const q=el.dataset.q,arr=getP(q);if(!Array.isArray(arr))return;snap();arr.push({t:'',n:''});changed();render();const x=document.querySelector(`[data-p="${q}.${arr.length-1}.t"]`);if(x)x.focus();break}
+  case 'tt-del':{const arr=getP(el.dataset.q);if(!Array.isArray(arr))return;snap();arr.splice(+el.dataset.i,1);changed();render();break}
+  case 'tt-start':{const e=getP(el.dataset.q);if(!e)return;snap();e.s=!ttIsStart(e);changed();render();break}
+  case 'tt-unfollow':{const m=S.menus.find(x=>x.id===ui.menu);if(!m)return;const mi=+el.dataset.mi,sr=ttSrc(m,mi);snap();m.depts.forEach(d=>d.rows.forEach(r=>{r.cells[mi]=clone(r.cells[sr]);stripK(r.cells[mi])}));m.months[mi].fw=sr;m.months[mi].follow=null;changed();render();toast('연동을 풀었습니다. 이제 이 달만 따로 고칠 수 있습니다');break}
+  case 'tt-follow':{const m=S.menus.find(x=>x.id===ui.menu);if(!m)return;const mi=+el.dataset.mi;snap();m.months[mi].follow=+m.months[mi].fw;changed();render();toast('다시 연동했습니다');break}
+  case 'tt-dadd':{const m=S.menus.find(x=>x.id===ui.menu);if(!m)return;snap();m.depts.push(ttEmptyDept(m,'새 학과'));ui.ttD=m.depts.length-1;changed();render();break}
+  case 'tt-ddel':{const m=S.menus.find(x=>x.id===ui.menu);if(!m)return;if(m.depts.length<2){toast('학과는 최소 한 개 있어야 합니다');return}const i=+el.dataset.i;
+    if(!(await ask('이 학과를 지울까요?',`'${esc(m.depts[i].name)}' 시간표 전체를 지웁니다. 실수했다면 되돌리기로 복구할 수 있습니다.`,'지우기')))return;
+    snap();m.depts.splice(i,1);ui.ttD=Math.max(0,i-1);changed();render();toast('학과를 지웠습니다');break}
   case 'redo':redo();break;
   case 'toggle':snap();setP(el.dataset.p,!getP(el.dataset.p));changed();render();break;
   case 'move':{const arr=getP(el.dataset.arr),i=+el.dataset.i,j=i+(+el.dataset.d);if(j<0||j>=arr.length)return;snap();[arr[i],arr[j]]=[arr[j],arr[i]];changed();render();break}
@@ -2364,11 +2786,13 @@ async function act(el){
      <button class="choice" data-m="doc"><b>설명 페이지 (빈 틀)</b><span>섹션과 블록(표·카드·목록 등)을 자유롭게 쌓는 페이지</span></button>
      <button class="choice" data-m="roadmap"><b>로드맵 보드</b><span>스튜디오 칸에 과정을 나열하는 가로 보드</span></button>
      <button class="choice" data-m="fees"><b>수강료표</b><span>월 수강료 × 개월 자동 계산 표</span></button>
+     <button class="choice" data-m="timetable"><b>시간표</b><span>학과별 · 달별 · 시간대별 엑셀형 시간표 (빈 틀)</span></button>
      ${cur?`<button class="choice" data-m="copy"><b>지금 메뉴 복제</b><span>'${esc(cur.name)}' 내용을 그대로 복사해 새 메뉴로</span></button>`:''}</div><div class="acts"><button class="tb-btn" data-m="">취소</button></div>`,root=>{const i=root.querySelector('#nm-cat');i.addEventListener('input',()=>cat=i.value.trim())});
     if(!v)return;if(v==='studio'){await makeStudioPage(cat);return}snap();let m;const id=newMenuId();
     if(v==='copy'){m=clone(cur);m.id=id;m.name=cur.name+' 사본'}
     else if(v==='doc')m={id,type:'doc',name:'새 페이지',color:'#0E7C66',hiddenFor:[],hero:{kicker:'AIX 홍대',title:'새 페이지 제목',desc:'페이지 설명을 입력하세요.',meta:[]},sections:[TPL.section()],footer:'SBS Academy · 홍대지점'};
     else if(v==='roadmap')m={id,type:'roadmap',name:'새 로드맵',color:'#0E7C66',hiddenFor:[],kicker:'AIX 홍대',title:'새 로드맵',desc:'설명을 입력하세요.',boardTitle:'로드맵',boardSub:'',foundation:{label:'공통 파운데이션',cards:[TPL.fcard()]},studios:[TPL.studio()],footer:'SBS Academy · 홍대지점'};
+    else if(v==='timetable'){const b=TT_DEFAULT();m={id,type:'timetable',name:'새 시간표',color:'#2479E8',hiddenFor:[],kicker:'시간표',title:'새 시간표',desc:'설명을 입력하세요.',months:b.months,slots:b.slots,depts:[],footer:'SBS Academy · 홍대지점'};m.depts=[ttEmptyDept(m,'새 학과')]}
     else m={id,type:'fees',name:'새 수강료표',color:'#0E7C66',hiddenFor:[],kicker:'수강료',title:'새 수강료표',desc:'총 수강료는 월 수강료 × 운영개월로 자동 계산됩니다.',groups:[TPL.feegroup()],footer:'SBS Academy · 홍대지점'};
     if(cat)m.group=cat;S.menus.push(m);ui.menu=id;changed();render();toast('메뉴를 추가했습니다');break}
   case 'login':{if(!Cloud.on)return;ui.menu=ui.menu;Cloud.user=null;render();const f=$('#g-e');if(f)f.focus();break}
@@ -2399,12 +2823,12 @@ function download(text,name,type){
   catch(e){toast('이 화면에서는 내려받기가 막혀 있습니다. 파일로 연 화면에서 다시 시도해 주세요.')}
 }
 const SRC=document.documentElement.outerHTML;
-function exportShare(){
-  if(dirty)persist();
+async function exportShare(){
+  if(dirty)persist();toast('공유본 만드는 중…');const shareImgs=await mediaForShare();
   const doc=new DOMParser().parseFromString(SRC,'text/html');
   doc.querySelector('#app').innerHTML='';doc.querySelector('#modal-root').innerHTML='';doc.querySelectorAll('.toast').forEach(x=>x.remove());
   doc.querySelectorAll('script[src*="gstatic.com/firebasejs"]').forEach(x=>x.remove());
-  const o={brand:S.brand,roles:S.roles,menus:S.menus,savedAt:Date.now(),users:[],defaultRole:'editor'};
+  const o={brand:S.brand,roles:S.roles,menus:S.menus,shareImgs,ttSeeded:1,savedAt:Date.now(),users:[],defaultRole:'editor'};
   doc.querySelector('#saved').textContent=JSON.stringify(o).replace(/</g,'\\u003c');
   doc.documentElement.removeAttribute('data-theme');
   doc.querySelectorAll('script:not([src])').forEach(sc=>{if(sc.textContent.includes('/*SHARE*/'))sc.textContent=sc.textContent.replace('const SHARE=false; /*SHARE*/','const SHARE=true; /*SHARE*/').replace(/const FB_CONFIG=[^;]*; \/\*FBCFG\*\//,'const FB_CONFIG=null; /*FBCFG*/')});
@@ -2422,6 +2846,16 @@ function exportHTML(){
 }
 
 /* ================= 이벤트 ================= */
+const dropZone=t=>t&&t.closest?t.closest('[data-drop]')||(t.closest('.gcourse')&&t.closest('.gcourse').querySelector('[data-drop]'))||(t.closest('#cd-root')&&t.closest('#cd-root').querySelector('[data-drop]')):null;
+document.addEventListener('dragover',e=>{if(!E()||!e.dataTransfer||![...e.dataTransfer.types].includes('Files'))return;const z=dropZone(e.target);if(!z)return;e.preventDefault();document.querySelectorAll('.drop').forEach(x=>x!==z&&x.classList.remove('drop'));z.classList.add('drop')});
+document.addEventListener('dragleave',e=>{const z=dropZone(e.target);if(z&&!z.contains(e.relatedTarget)&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.gcourse')===z.closest('.gcourse')))z.classList.remove('drop')});
+document.addEventListener('drop',e=>{if(!E()||!e.dataTransfer||!e.dataTransfer.files.length)return;const z=dropZone(e.target);if(!z)return;e.preventDefault();z.classList.remove('drop');const q=z.dataset.drop;fileUpload(e.dataTransfer.files,q,/\.cur$/.test(q)?'cur':'work')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.gcourse.has-cur')){e.preventDefault();act(e.target)}});
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('.tt [data-p]');if(!el)return;const v=el.matches('input,textarea')?el.value:el.textContent;
+  document.querySelectorAll('.tt [data-p]').forEach(n=>{if(n!==el&&n.dataset.p===el.dataset.p&&n.textContent!==v)n.textContent=v})});
+document.addEventListener('mouseover',e=>{const x=e.target.closest&&e.target.closest('.tt-e,.tt-chip');const prev=document.querySelectorAll('.tt-e.hov');
+  const k=x?x.dataset.k:null;if(prev.length&&prev[0].dataset.k===k)return;prev.forEach(n=>n.classList.remove('hov'));if(!k||E())return;
+  document.querySelectorAll('.tt-e').forEach(n=>{if(n.dataset.k===k)n.classList.add('hov')})});
 const DG={on:false,src:null,tgt:null,after:false,end:false,ghost:null,x:0,y:0,copy:false,raf:0};
 const arrPat=a=>String(a).replace(/\.\d+/g,'.#');
 function dgItem(el){
