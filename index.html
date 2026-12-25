@@ -1461,6 +1461,103 @@ html.cd-lock{overflow:hidden}
 .tt-c.fl{background-image:none}
 .tt-legend,.tt-where{justify-content:center}
 .tt-foot{text-align:center}
+
+/* ===== 2026-12 새 디자인 (그라데이션 배너 + 스튜디오별 테마) ===== */
+:root:not([data-theme="dark"]) body{background:#EEF0FB}
+/* 위쪽 메뉴: 보라 그라데이션 알약 */
+.site>.head{margin:16px 32px 0;border-radius:20px;border:1px solid rgba(255,255,255,.22)!important;background:linear-gradient(115deg,#4338CA,#6D3AE8 60%,#9B3FD6)!important;box-shadow:0 10px 30px -14px rgba(67,56,202,.55);top:10px!important;color:#fff}
+.site>.head .wrap{max-width:none;padding:10px 14px 10px 22px}
+.site>.head .logo .lt{color:#fff!important}.site>.head .logo .ls{color:rgba(255,255,255,.72)!important}.site>.head .logo .mk{background:#fff!important}
+.site>.head .menu button{color:rgba(255,255,255,.82)!important;border-radius:999px!important;background:none!important}
+.site>.head .menu button:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.site>.head .menu button.on{background:#fff!important;color:#4338CA!important;font-weight:800!important;box-shadow:none!important}
+.site>.head .menu button.on::after,.site>.head .menu button::after{display:none!important}
+.site>.head .ibtn{color:#fff!important;background:rgba(255,255,255,.14)!important;border:0!important;border-radius:12px!important}
+.site>.head .ibtn.on,.site>.head .ibtn:hover{background:rgba(255,255,255,.28)!important}
+.site>.head .avbtn{background:#fff!important;color:#4338CA!important}.site>.head .isep{background:rgba(255,255,255,.25)!important}
+.site>.head .mg-c{background:rgba(255,255,255,.2)!important;color:#fff!important}
+/* 큰 제목 영역: 그라데이션 배너 (메뉴 아래로 이어짐) */
+.site main>.hero{margin:-74px 32px 0;border-radius:28px;padding-top:96px!important;background:radial-gradient(600px 300px at 85% 30%,rgba(236,72,153,.85),transparent 60%),radial-gradient(700px 400px at 8% 125%,rgba(16,185,129,.6),transparent 60%),linear-gradient(120deg,#4338CA,#7C3AED)!important;color:#fff}
+.site main>.hero::before,.site main>.hero::after{display:none!important}
+.site main>.hero .kicker{color:rgba(255,255,255,.85)!important}
+.site main>.hero h1{color:#fff!important}.site main>.hero p.lead{color:rgba(255,255,255,.86)!important}
+.site main>.hero .meta span{color:#fff}
+/* 원 그래프 숫자 */
+.hstats.ring-on{display:flex!important;gap:28px;align-items:center;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
+.hstats.ring-on>div{background:none!important;border:0!important;padding:0!important;min-width:0!important;border-radius:0!important}
+.hring{position:relative;width:168px;height:168px;flex:none}.hring svg{width:100%;height:100%}.hring .rb{fill:none;stroke:rgba(255,255,255,.25);stroke-width:12}.hring .rf{fill:none;stroke:#fff;stroke-width:12;stroke-linecap:round}
+.hr-t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.hstats.ring-on .hr-t b{font-size:40px!important;color:#fff!important}.hr-t small{font-size:16px;opacity:.7;font-weight:700}.hstats.ring-on .hr-t span{margin-top:4px!important;color:rgba(255,255,255,.88)!important}
+.hmini{display:flex;flex-direction:column;gap:8px}.hstats.ring-on .hmini div{display:flex!important;align-items:baseline;gap:12px;min-width:150px!important;background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:14px!important;padding:10px 18px!important}
+.hstats.ring-on .hmini b{font-size:22px!important;color:#fff!important}.hstats.ring-on .hmini span{margin:0!important;font-size:12.5px!important;color:rgba(255,255,255,.88)!important}
+@media (max-width:900px){.site>.head{margin:10px 12px 0}.site main>.hero{margin:-74px 12px 0}.hring{width:120px;height:120px}.hstats.ring-on .hr-t b{font-size:28px!important}}
+/* 공통 파운데이션 */
+.gfound{background:#fff;border-radius:22px;padding:12px;box-shadow:0 8px 24px -12px rgba(67,56,202,.25);gap:10px!important;align-self:flex-start}
+.gfound .gf-label{background:#1E1B3A!important;color:#fff!important;border-radius:14px!important;padding:12px 14px!important}
+.gfound .gfcard{background:#F5F5FD!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+.garrow{color:#8582A8!important}
+.gboard{align-items:flex-start!important}
+.ktag{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.08em;margin:0 0 6px}
+/* ── 미디어: 필름 띠 ── */
+.gcol.k-media{background:#15111F!important;border-radius:6px!important;padding:12px 30px!important;box-shadow:0 14px 30px -16px rgba(40,20,90,.6)!important;overflow:hidden}
+.gcol.k-media::before,.gcol.k-media::after{content:"";position:absolute;top:8px;bottom:8px;width:12px;background:repeating-linear-gradient(to bottom,transparent 0 7px,#EDEAF6 7px 17px,transparent 17px 24px);border-radius:2px;z-index:0}.gcol.k-media::before{left:9px}.gcol.k-media::after{right:9px}
+.k-media .gch{background:linear-gradient(135deg,#3B2C8C,#6E5CF6)!important;border-radius:3px!important;box-shadow:none!important}
+.k-rec{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;opacity:.85;margin-bottom:6px;font-variant-numeric:tabular-nums}.k-rec i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF4D4D;margin-right:6px}
+.k-media .gcourse{background:#211B33!important;color:#EDEAF6;border-radius:3px!important;border:1px solid #35295E!important;box-shadow:none!important}
+.k-media .ktag{color:#A99BFF}.k-media .ktag em{font-style:normal;color:#fff;background:#6E5CF6;padding:1px 6px;border-radius:2px}
+.k-media .gc-t{color:#fff!important}.k-media .g-old{color:#8C84A8!important}.k-media .gc-h{color:#C9BEFF!important}.k-media .g-desc{color:#B9B2D3!important}
+.k-media .gc-cur{background:#2C2442!important;color:#EDEAF6!important}.k-media .gc-cur b{background:#6E5CF6!important}.k-media .gc-go{color:#A99BFF!important}
+.k-media .g-grp{color:#A99BFF!important}
+/* ── 인터랙티브: 브라우저 창 ── */
+.gcol.k-web{background:#fff!important;border:1px solid #D3E6E1!important;border-radius:14px!important;overflow:hidden;box-shadow:0 14px 30px -18px rgba(14,159,135,.5)!important;gap:0!important}
+.k-bw{display:flex;align-items:center;gap:6px;background:#EEF3F2;padding:9px 12px 0}.k-bw i{width:10px;height:10px;border-radius:50%;background:#F27272}.k-bw i+i{background:#F5C451}.k-bw i+i+i{background:#4CC38A}.k-tab{margin-left:10px;background:#fff;border-radius:8px 8px 0 0;padding:6px 14px;font-size:11.5px;font-weight:600;color:#38524C}
+.k-url{background:#fff;border-bottom:1px solid #E2ECEA;padding:8px 12px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#5C7D76}
+.k-web .gch{margin:10px!important;background:linear-gradient(135deg,#0B7D6B,#33BFA2)!important;border-radius:10px!important;box-shadow:none!important}
+.k-web .gcb{padding:0 10px 10px!important;gap:8px!important}
+.k-web .gcourse{background:#fff!important;border:1px solid #E2ECEA!important;border-left:3px solid #0E9F87!important;border-radius:10px!important;box-shadow:none!important}
+.k-web .ktag{font-family:ui-monospace,Menlo,monospace;color:#0E9F87;letter-spacing:0;font-weight:600}
+.k-web .g-old{color:#8AA39D!important}.k-web .g-desc{color:#55706A!important}.k-web .gc-h{color:#0B7D6B!important}
+.k-web .gc-cur{background:#F1F8F6!important}.k-web .gc-cur b{background:#0E9F87!important}.k-web .gc-cur .gc-ci{color:#0E9F87!important}
+/* ── 그래픽 & 브랜딩: 브랜드 가이드 (블랙 + 라임) ── */
+.gcol.k-graphic{background:#fff!important;border:1px solid #111!important;border-radius:0!important;padding:10px!important;box-shadow:8px 8px 0 #111!important}
+.k-graphic .gch{background:#0E0E0E!important;border-radius:0!important;box-shadow:none!important}
+.k-gtop{display:flex;align-items:center;gap:10px;align-self:stretch;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.14em;color:#8A8A8A;border-bottom:1px solid #2A2A2A;padding-bottom:8px}.k-gtop span:last-child{margin-left:auto}
+.k-sw{display:flex}.k-sw i{width:12px;height:12px}.k-sw i:nth-child(1){background:#C8F031}.k-sw i:nth-child(2){background:#fff}.k-sw i:nth-child(3){background:#7A7A7A}.k-sw i:nth-child(4){background:#2A2A2A}
+.k-cov{font-weight:900;font-size:40px;letter-spacing:-.05em;line-height:1;color:#fff;margin:14px 0 4px}.k-cov em{display:table;font-style:normal;font-size:14px;letter-spacing:.02em;font-weight:800;color:#0E0E0E;background:#C8F031;padding:3px 8px;margin-top:8px}
+.k-graphic .gch-n{font-size:15px!important;margin-top:8px;padding-top:10px;border-top:1px solid #2A2A2A}.k-graphic .gch-s{color:#8A8A8A!important}
+.k-cnt{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.14em;color:#8A8A8A;margin-top:8px}
+.k-graphic .gch-link{color:#C8F031!important}
+.k-graphic .gcourse{background:#fff!important;border:1px solid #E6E6E6!important;border-radius:0!important;box-shadow:none!important}
+.k-graphic .ktag span{display:inline-block;font-weight:900;font-size:12px;background:#0E0E0E;color:#C8F031;padding:3px 7px;letter-spacing:.04em}
+.k-graphic .gc-t{color:#0E0E0E!important;font-weight:800!important}.k-graphic .g-old{color:#9A9A9A!important}.k-graphic .gc-h{color:#0E0E0E!important;font-weight:900}.k-graphic .g-desc{color:#555!important}
+.k-graphic .gc-cur{background:#F4F4F4!important;border-radius:0!important}.k-graphic .gc-cur b{background:#0E0E0E!important;color:#C8F031!important}.k-graphic .gc-cur .gc-ci{color:#0E0E0E!important}.k-graphic .gc-go{background:#C8F031;color:#0E0E0E!important;padding:0 8px;font-size:12px!important;font-weight:800}
+/* ── 스페이스: 건축 도면 ── */
+.gcol.k-space{background-color:#F6F8FB!important;background-image:linear-gradient(#E3E9F1 1px,transparent 1px),linear-gradient(90deg,#E3E9F1 1px,transparent 1px)!important;background-size:14px 14px!important;border:2px solid #1F2A37!important;border-radius:0!important;padding:14px!important;outline:1px solid #1F2A37;outline-offset:-8px;box-shadow:none!important}
+.k-space .gch{background:#1F2A37!important;border-radius:0!important;box-shadow:none!important;padding-top:26px!important;padding-bottom:0!important}
+.k-dim{position:absolute;left:14px;right:14px;top:9px;height:8px;border-left:1px solid #F3A5BD;border-right:1px solid #F3A5BD}.k-dim::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid #F3A5BD}.k-dim span{position:absolute;left:50%;top:-3px;transform:translateX(-50%);background:#1F2A37;padding:0 6px;font-size:9.5px;color:#F3A5BD;font-family:ui-monospace,Menlo,monospace}
+.k-tb{display:grid;grid-template-columns:1fr 1fr 1fr;align-self:stretch;margin:12px -20px 0;border-top:1px solid #3A4A5C}.k-tb span{font-size:9.5px;font-family:ui-monospace,Menlo,monospace;color:#CFD8E3;padding:6px 8px;border-right:1px solid #3A4A5C}.k-tb span:last-child{border:0;color:#F3A5BD}
+.k-space .gch-link{color:#F3A5BD!important}
+.k-space .gcb{gap:12px!important}.k-space .gcourse{background:#fff!important;border:1.5px solid #1F2A37!important;border-radius:0!important;box-shadow:none!important;padding-bottom:0!important}
+.k-space .ktag{font-family:ui-monospace,Menlo,monospace;color:#E43B6E;letter-spacing:.06em}.k-space .g-old{color:#7F8B99!important}.k-space .g-desc{color:#4B5866!important}.k-space .gc-h{color:#1F2A37!important}
+.k-tblk{display:grid;grid-template-columns:1.2fr 1fr 1fr;margin:12px -16px 0;border-top:1.5px solid #1F2A37}.k-tblk span{font-family:ui-monospace,Menlo,monospace;font-size:10px;padding:5px 8px;border-right:1px solid #1F2A37;color:#1F2A37;font-weight:700}.k-tblk span:last-child{border:0}
+.k-space .gc-cur{border-radius:0!important;background:#F3F6FA!important}.k-space .gc-cur b{background:#E43B6E!important}.k-space .gc-cur .gc-ci{color:#E43B6E!important}
+/* ── 버추얼: 마야 뷰포트 ── */
+.gcol.k-cg{background-color:#1B1F2B!important;background-image:linear-gradient(rgba(127,178,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,255,.06) 1px,transparent 1px)!important;background-size:24px 24px!important;border-radius:8px!important;overflow:hidden;box-shadow:0 14px 30px -16px rgba(10,20,50,.7)!important;gap:0!important}
+.k-vbar{display:flex;gap:12px;background:#2A2F3D;padding:7px 12px;font-size:11px;color:#C7CEDC;border-bottom:1px solid #3A4152}.k-vbar em{margin-left:auto;font-style:normal;color:#6FA8FF;font-family:ui-monospace,Menlo,monospace}
+.k-cg .gch{margin:10px!important;border:1px solid #3A4152!important;border-radius:6px!important;background:rgba(15,19,34,.8)!important;box-shadow:none!important}.k-cg .gch-s{color:#6FA8FF!important}.k-cg .gch-link{color:#6FA8FF!important}
+.k-cg .gcb{padding:0 10px 10px!important;gap:8px!important}.k-cg .gcourse{background:rgba(23,28,46,.94)!important;border:1px solid #2E3548!important;border-radius:6px!important;box-shadow:none!important}
+.k-cg .ktag{font-family:ui-monospace,Menlo,monospace;color:#6FA8FF;letter-spacing:.04em}
+.k-gz{position:relative;display:inline-block;width:18px;height:16px}.k-gz b{position:absolute;left:3px;bottom:3px;height:2px;width:13px;background:#FF5A5A;transform-origin:left center}.k-gz b+b{background:#5AD66F;transform:rotate(-90deg)}.k-gz b+b+b{background:#5A9BFF;transform:rotate(-135deg);width:9px}
+.k-cg .gc-t{color:#fff!important}.k-cg .g-old{color:#7D879C!important}.k-cg .gc-h{color:#8FB8FF!important}.k-cg .g-desc{color:#A6B0C4!important}.k-cg .g-grp{color:#8FB8FF!important}
+.k-cg .gc-cur{background:#232A3D!important;color:#C7CEDC!important}.k-cg .gc-cur b{background:#6FA8FF!important;color:#0F1322!important}.k-cg .gc-cur .gc-ci,.k-cg .gc-go{color:#8FB8FF!important}
+/* 어두운 칸의 편집용 글자 */
+.k-media [contenteditable],.k-cg [contenteditable]{caret-color:#fff}
+.k-media .memo,.k-cg .memo{color:#FFE08A!important}
+.hstats.ring-on div{background:none!important;border:0!important;padding:0!important;min-width:0!important;border-radius:0!important;box-shadow:none!important}
+.hstats.ring-on .hmini>div{display:flex!important;align-items:baseline;gap:12px;min-width:150px!important;background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:14px!important;padding:10px 18px!important}
+.site main>.hero .wrap{padding-top:34px!important;padding-bottom:48px!important}
+.garrow{align-self:flex-start!important;margin-top:160px}
+.k-gtop{font-size:9px;letter-spacing:.08em;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -2054,20 +2151,40 @@ function stageLanes(m,p){
     return `<div class="lane" style="--c:${esc(s.color)}"><div class="lhead has-tools">${tools(p+'.studios',si)}<div class="l-no">${String(si+1).padStart(2,'0')}</div>${T(q+'.name','div','l-n','스튜디오 이름',{keep:1})}${T(q+'.sub','div','l-s','부제')}<div class="l-c">${s.courses.length}과정 · 확정 ${s.courses.filter(c=>c.ok).length}</div>${(()=>{const pg=pageFor(s.id);return pg?`<button class="gch-link" data-act="studio-page" data-sid="${s.id}">설명자료 →</button>`:(E()&&can('menus')?`<button class="gch-link mk" data-act="studio-page" data-sid="${s.id}">＋ 학과 페이지</button>`:'')})()}${T(q+'.badge','span','l-b','안내 배지 (선택)')}${T(q+'.memo','span','memo','메모 (선택)')}${E()?`<input type="color" class="ccolor" aria-label="스튜디오 색" data-p="${q}.color" value="${esc(s.color)}">`:''}</div><div class="ltrack">${stops}${E()?`<div class="stop add-stop">${addBtn(q+'.courses','course','과정 추가')}</div>`:''}</div></div>`}).join('');
   return `<div class="lanes" id="board" tabindex="0" aria-label="커리큘럼 단계, 좌우로 스크롤"><div class="lanes-in">${fl}${lanes}</div></div>${E()?`<button class="add" data-act="add" data-arr="${p}.studios" data-tpl="studio">＋ 스튜디오 추가</button>`:''}`;
 }
+
+/* ---------- 스튜디오별 테마 (필름 · 웹 · 브랜드가이드 · 도면 · 3D) ---------- */
+function stKind(s){const n=((s.name||'')+' '+(s.sub||'')).toLowerCase();
+  if(/미디어|영상|모션|media/.test(n))return 'media';if(/인터랙|웹|web|코딩/.test(n))return 'web';if(/그래픽|브랜딩|편집|graphic/.test(n))return 'graphic';
+  if(/스페이스|공간|인테리어|건축|space/.test(n))return 'space';if(/버추얼|cg|마야|3d|virtual/.test(n))return 'cg';return 'base'}
+function kHrs(c){const m=String(c.hours||'').match(/(\d+)\s*시간/);return m?m[1]+'시간':''}
+function kPre(k,s){const slug=String(s.name||'').replace(/\s+/g,'').toLowerCase();
+  if(k==='web')return `<div class="k-bw" aria-hidden="true"><i></i><i></i><i></i><span class="k-tab">${esc(s.name||'')} — AIX</span></div><div class="k-url" aria-hidden="true">https://aix.hongdae/interactive</div>`;
+  if(k==='cg')return `<div class="k-vbar" aria-hidden="true"><span>View</span><span>Shading</span><span>Lighting</span><span>Show</span><em>persp</em></div>`;return ''}
+function kIn(k,s,si){const n=(s.courses||[]).length;
+  if(k==='media')return `<div class="k-rec" aria-hidden="true"><i></i>REC · 00:00:${String(n).padStart(2,'0')}:00</div>`;
+  if(k==='graphic')return `<div class="k-gtop" aria-hidden="true"><span class="k-sw"><i></i><i></i><i></i><i></i></span><span>BRAND GUIDELINE</span><span>AIX · 2027</span></div><div class="k-cov" aria-hidden="true">GRAPHIC<em>&amp; BRANDING</em></div>`;
+  if(k==='space')return `<div class="k-dim" aria-hidden="true"><span>3,000</span></div>`;return ''}
+function kAfter(k,s,si){const n=(s.courses||[]).length;
+  if(k==='space')return `<div class="k-tb" aria-hidden="true"><span>DWG NO. S-${String(si+1).padStart(2,'0')}</span><span>SCALE 1:100</span><span>${n} SHEETS</span></div>`;
+  if(k==='graphic')return `<div class="k-cnt" aria-hidden="true">${n} STORIES</div>`;return ''}
+function kTag(k,i,c){const nn=String(i+1).padStart(2,'0'),hh=kHrs(c);
+  const t={media:`<span>SCENE ${nn}</span>${hh?`<em>▶ ${hh}</em>`:''}`,web:`<span>&lt;Course id="${nn}" /&gt;</span>`,graphic:`<span>${nn}</span>`,space:`<span>A-${100+i+1}</span>`,cg:`<span>OBJ_${nn}</span><i class="k-gz"><b></b><b></b><b></b></i>`}[k];
+  return t?`<div class="ktag" aria-hidden="true">${t}</div>`:''}
+function kFoot(k,i,c){if(k!=='space')return '';return `<div class="k-tblk" aria-hidden="true"><span>A-${100+i+1}</span><span>${kHrs(c)||'—'}</span><span>1:100</span></div>`}
 /* ---------- 전체 로드맵 : 파운데이션 → 스튜디오 칸 가로 보드 ---------- */
 function roadmap(m,p){
   const stg=ui.rmView==='stage';
   const all=m.studios.flatMap(s=>s.courses);const nOk=all.filter(c=>c.ok).length;
-  const meta=`<div class="hstats"><div><b>${m.studios.length}</b><span>스튜디오</span></div><div><b>${all.length}</b><span>전체 과정</span></div><div><b>${nOk}</b><span>확정 과정</span></div></div>`;
+  const _pc=all.length?nOk/all.length:0,_C=314.16;const meta=`<div class="hstats ring-on"><div class="hring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rb"/><circle cx="60" cy="60" r="50" class="rf" stroke-dasharray="${(_pc*_C).toFixed(1)} ${_C}" transform="rotate(-90 60 60)"/></svg><div class="hr-t"><b>${nOk}<small>/${all.length}</small></b><span>확정 과정</span></div></div><div class="hmini"><div><b>${m.studios.length}</b><span>스튜디오</span></div><div><b>${all.length}</b><span>전체 과정</span></div><div><b>${all.length-nOk}</b><span>예정 과정</span></div></div></div>`;
   const fq=p+'.foundation';
   const fc=m.foundation.cards.map((c,i)=>{const q=`${fq}.cards.${i}`;
     return `<div class="gfcard has-tools">${tools(fq+'.cards',i)}<div class="gf-t">${T(q+'.title','span','','이름',{keep:1})}${okMark(q,c)}</div>${T(q+'.tag','div','gf-tag','영문 구분')}${T(q+'.old','div','g-old','기존 과정명')}${T(q+'.hours','span','g-hrs','시수')}${T(q+'.desc','p','g-desc','설명')}${T(q+'.desc2','p','g-desc2','보충 설명')}</div>`}).join('');
-  const cols=m.studios.map((s,si)=>{const q=`${p}.studios.${si}`;let lastG=null;
+  const cols=m.studios.map((s,si)=>{const q=`${p}.studios.${si}`;let lastG=null;const k=stKind(s);
     const cs=s.courses.map((c,ci)=>{const cq=`${q}.courses.${ci}`;let g='';
       if(c.group&&c.group!==lastG)g=`<div class="g-grp">${esc(c.group)}</div>`;lastG=c.group;
       const notes=(c.notes||[]).map((n,ni)=>noteLi(cq+'.notes',ni,n)).join('');
-      const hc=!E()&&((c.cur||[]).length||(c.work||[]).length);return `${g}<div class="gcourse has-tools ${hc?'has-cur':''}" ${hc?`data-act="cd-open" data-q="${cq}" role="button" tabindex="0" aria-label="${esc(c.title||'')} 커리큘럼·결과물 보기"`:''}>${tools(q+'.courses',ci)}<div class="gc-t">${T(cq+'.title','span','','과정명',{keep:1})}${okMark(cq,c)}</div>${T(cq+'.old','div','g-old','기존 과정명 (선택)')}${T(cq+'.hours','div','gc-h','시수 (선택)')}${T(cq+'.desc','p','g-desc','설명')}${notes?`<ul class="g-notes">${notes}</ul>`:''}${E()?addBtn(cq+'.notes','note','줄 추가','inline'):''}${T(cq+'.memo','span','memo','메모 (선택)')}${gcMedia(cq,c)}${E()?`<div class="ed-field"><span>구분</span>${T(cq+'.group','span','','구분 제목 (선택)',{rr:1})}</div>`:''}</div>`}).join('');
-    return `<section class="gcol has-tools" style="--c:${esc(s.color)}">${tools(p+'.studios',si)}<div class="gch">${E()?`<input type="color" class="ccolor gcolor" aria-label="스튜디오 색" data-p="${q}.color" value="${esc(s.color)}">`:''}${(()=>{const pg=pageFor(s.id);return pg?`<button class="gch-link" data-act="studio-page" data-sid="${s.id}">설명자료 →</button>`:(E()&&can('menus')?`<button class="gch-link mk" data-act="studio-page" data-sid="${s.id}">＋ 학과 페이지 만들기</button>`:'')})()}<div class="gch-n">${T(q+'.name','span','','이름',{keep:1})}${T(q+'.sub','span','gch-s','부제')}</div>${T(q+'.badge','span','gch-b','안내 배지 (선택)')}${T(q+'.memo','span','memo','메모 (선택)')}</div><div class="gcb">${cs}${addBtn(q+'.courses','course','과정 추가')}</div></section>`}).join('');
+      const hc=!E()&&((c.cur||[]).length||(c.work||[]).length);return `${g}<div class="gcourse has-tools ${hc?'has-cur':''}" ${hc?`data-act="cd-open" data-q="${cq}" role="button" tabindex="0" aria-label="${esc(c.title||'')} 커리큘럼·결과물 보기"`:''}>${tools(q+'.courses',ci)}${kTag(k,ci,c)}<div class="gc-t">${T(cq+'.title','span','','과정명',{keep:1})}${okMark(cq,c)}</div>${T(cq+'.old','div','g-old','기존 과정명 (선택)')}${T(cq+'.hours','div','gc-h','시수 (선택)')}${T(cq+'.desc','p','g-desc','설명')}${notes?`<ul class="g-notes">${notes}</ul>`:''}${E()?addBtn(cq+'.notes','note','줄 추가','inline'):''}${T(cq+'.memo','span','memo','메모 (선택)')}${gcMedia(cq,c)}${kFoot(k,ci,c)}${E()?`<div class="ed-field"><span>구분</span>${T(cq+'.group','span','','구분 제목 (선택)',{rr:1})}</div>`:''}</div>`}).join('');
+    return `<section class="gcol has-tools k-${k}" style="--c:${esc(s.color)}">${tools(p+'.studios',si)}${kPre(k,s)}<div class="gch">${kIn(k,s,si)}${E()?`<input type="color" class="ccolor gcolor" aria-label="스튜디오 색" data-p="${q}.color" value="${esc(s.color)}">`:''}${(()=>{const pg=pageFor(s.id);return pg?`<button class="gch-link" data-act="studio-page" data-sid="${s.id}">설명자료 →</button>`:(E()&&can('menus')?`<button class="gch-link mk" data-act="studio-page" data-sid="${s.id}">＋ 학과 페이지 만들기</button>`:'')})()}<div class="gch-n">${T(q+'.name','span','','이름',{keep:1})}${T(q+'.sub','span','gch-s','부제')}</div>${T(q+'.badge','span','gch-b','안내 배지 (선택)')}${T(q+'.memo','span','memo','메모 (선택)')}${kAfter(k,s,si)}</div><div class="gcb">${cs}${addBtn(q+'.courses','course','과정 추가')}</div></section>`}).join('');
   return `${hero(p,meta)}<div class="gwrap">
    <div class="gtitle">${T(p+'.boardTitle','h2','','보드 제목',{keep:1})}${T(p+'.boardSub','span','gsub','보드 설명')}${stg?'<div class="legend"><span><i class="lg-pin on"></i>확정</span><span><i class="lg-pin"></i>미확정</span></div>':''}<button class="cswitch ${stg?'on':''}" data-act="stage" role="switch" aria-checked="${stg}"><span class="kn" aria-hidden="true"></span>커리큘럼으로 보기</button>${Cloud.on&&!Cloud.needSetup&&Cloud.ready?`<div class="gchips">${verChips()}</div>`:''}</div>
    ${stg?stageLanes(m,p):`<div class="gboard-scroll" id="board" tabindex="0" aria-label="로드맵 보드, 좌우로 스크롤"><div class="gboard">
