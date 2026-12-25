@@ -1818,7 +1818,7 @@ function header(vis){
   const seen={};const one=m=>`<button class="${ui.menu===m.id?'on':''}" style="--mc:${esc(menuColor(m))}" data-act="nav" data-id="${m.id}">${esc(menuName(m))}${(m.hiddenFor||[]).length?'<span class="lockt">제한</span>':''}</button>`;
   const links=vis.map(m=>{const g=(m.group||'').trim();if(!g)return one(m);if(seen[g])return '';seen[g]=1;const items=vis.filter(x=>(x.group||'').trim()===g);const on=items.some(x=>x.id===ui.menu);
     return `<div class="mg"><button class="${on?'on':''}" data-act="gdd" data-g="${esc(g)}" aria-expanded="${ui.gdd===g}">${esc(g)}<span class="mg-c">${items.length}</span><span aria-hidden="true" class="mg-ar">▾</span></button>${ui.gdd===g?`<div class="dd-menu">${items.map(x=>`<button data-act="nav" data-id="${x.id}" class="${x.id===ui.menu?'cur':''}"><span class="mdot" style="background:${esc(menuColor(x))}"></span>${esc(menuName(x))}</button>`).join('')}</div>`:''}</div>`}).join('')
-    +(Cloud.on&&!Cloud.needSetup&&Cloud.ready&&!isPending()&&vis.length?`<button class="mnav ${ui.menu==='__merge'?'on':''}" data-act="nav" data-id="__merge">통합 비교</button>`:'')+(E()&&can('menus')?`<button class="menu-add" data-act="add-menu" title="메뉴 추가" aria-label="메뉴 추가">＋</button>`:'');
+    +(Cloud.on&&!Cloud.needSetup&&Cloud.ready&&!isPending()&&vis.length&&!Cloud.versions.main?`<button class="mnav ${ui.menu==='__merge'?'on':''}" data-act="nav" data-id="__merge">통합 비교</button>`:'')+(E()&&can('menus')?`<button class="menu-add" data-act="add-menu" title="메뉴 추가" aria-label="메뉴 추가">＋</button>`:'');
   const ib=(act,icon,label,extra,on)=>`<button class="ibtn ${on?'on':''}" data-act="${act}" ${extra||''} title="${label}" aria-label="${label}">${ico(icon)}</button>`;
   return `<header class="head"><div class="wrap">
    <button class="logo" data-act="nav" data-id="${vis[0]?vis[0].id:''}" aria-label="처음으로"><span class="mk" aria-hidden="true"></span><span><span class="lt" style="display:block">${esc(S.brand.title)}</span><span class="ls">${esc(S.brand.sub)}</span></span></button>
@@ -1867,7 +1867,7 @@ const menuName=m=>{const L=studioOf(m);return L?L.s.name:m.name};
 const menuColor=m=>{const L=studioOf(m);return L?L.s.color:m.color};
 function pageFor(sid){return S.menus.find(m=>m.type==='doc'&&m.studioId===sid)}
 function stripK(o){if(Array.isArray(o))o.forEach(stripK);else if(o&&typeof o==='object'){delete o._k;Object.values(o).forEach(stripK)}}
-function normAll(){if(!S.ttSeeded){S.ttSeeded=1;if(!S.menus.some(m=>m.type==='timetable'))S.menus.push(TT_DEFAULT())}S.menus.forEach(m=>{if(m.type==='timetable')ttFix(m)});ensureIds(S.menus);normNotes();const ri=rmIdx();if(ri<0)return;const st=S.menus[ri].studios;st.forEach(s=>{if(!s.id)s.id='s'+Math.random().toString(36).slice(2,8)});
+function normAll(){if(!S.menus.some(m=>m.type==='timetable'))S.menus.push(TT_DEFAULT());S.menus.forEach(m=>{if(m.type==='timetable')ttFix(m)});ensureIds(S.menus);normNotes();const ri=rmIdx();if(ri<0)return;const st=S.menus[ri].studios;st.forEach(s=>{if(!s.id)s.id='s'+Math.random().toString(36).slice(2,8)});
   S.menus.forEach(m=>{if(m.type==='doc'&&!m.studioId){const hit=st.find(s=>s.name===m.name);if(hit&&!pageFor(hit.id))m.studioId=hit.id}})}
 function blankSections(){const t=['개편 배경 & 한 장 요약','전체 모듈 맵','기존 수업 → 신규 전환 매핑','모듈별 상세 카드','취업분야별 추천 조합','기대효과 & 운영 포인트'];
   return t.map(x=>({title:x,sub:'',blocks:[{type:'callout',title:'',style:'info',text:'내용을 입력하세요'}]}))}
@@ -2135,9 +2135,10 @@ const siteStr=()=>JSON.stringify({brand:S.brand,roles:S.roles,defaultRole:S.defa
 const verStr=()=>JSON.stringify({menus:S.menus});
 function baseCan(k){const r=curRole();if(!r)return false;return r.id==='admin'||!!(r.perms&&r.perms[k])}
 function verEditable(){if(!Cloud.on)return true;const v=Cloud.versions[ui.vid];if(!v||!Cloud.user)return false;
+  if(v.vtype==='main')return baseCan('edit');
   if(v.vtype==='personal')return baseCan('edit');if(v.vtype==='final')return v.status==='draft'&&baseCan('merge');return false}
 function isPending(){return Cloud.on&&Cloud.user&&Cloud.ready&&curUser()&&curUser().role==='pending'}
-function verLabel(v){if(!v)return '';if(v.vtype==='final')return v.title||'최종본';return v.ownerName||'이름 없음'}
+function verLabel(v){if(!v)return '';if(v.vtype==='main')return '홍대 로드맵';if(v.vtype==='final')return v.title||'최종본';return v.ownerName||'이름 없음'}
 function finals(){return Object.entries(Cloud.versions).filter(([k,v])=>v.vtype==='final').sort((a,b)=>(b[1].at||0)-(a[1].at||0))}
 function personals(){return Object.entries(Cloud.versions).filter(([k,v])=>v.vtype==='personal').sort((a,b)=>(a[1].created||a[1].at||0)-(b[1].created||b[1].at||0))}
 function latestFinal(){const f=finals();return (f.find(x=>x[1].status==='done')||f[0]||[])[0]}
@@ -2151,7 +2152,8 @@ function onSnap(q){
   if(site&&site.data!==Cloud.written.site){const sd=JSON.parse(site.data);S.brand=sd.brand||S.brand;S.roles=sd.roles||S.roles;S.defaultRole=sd.defaultRole||'pending';Cloud.written.site=site.data}
   ensureMember();
   const wasReady=Cloud.ready;Cloud.ready=true;Cloud.err='';
-  if(!ui.vid||!Cloud.versions[ui.vid]){let last=null;try{last=localStorage.getItem(STORE+'-lastvid')}catch(e){}ui.vid=last&&Cloud.versions[last]?last:((personals()[0]||[])[0]||latestFinal()||null)}
+  if(Cloud.versions.main)ui.vid='main';
+  else if(!ui.vid||!Cloud.versions[ui.vid]){let last=null;try{last=localStorage.getItem(STORE+'-lastvid')}catch(e){}ui.vid=last&&Cloud.versions[last]?last:((personals()[0]||[])[0]||latestFinal()||null)}
   applyVersion(wasReady);
 }
 function isBusy(){if(DG.on)return true;const a=document.activeElement;return !!(a&&a.closest&&a.closest('[data-p],[data-mf],.modal'))}
@@ -2263,6 +2265,9 @@ function histPanel(){
 function verMenu(){return ''}
 function verChips(){
   if(!Cloud.on||Cloud.needSetup||!Cloud.ready||isPending())return '';
+  if(Cloud.versions.main)return '';
+  if(baseCan('perm')){const all=personals().concat(finals());
+    return `<div class="pchips one-setup" role="group" aria-label="한 페이지 만들기"><span class="pc-l">한 페이지로 합치기</span>${all.map(([k,x])=>`<button class="pchip ${k===ui.vid?'on':''} ${x.vtype==='final'?'fin':''}" data-act="ver" data-vid="${k}">${esc(verLabel(x))}</button>`).join('')}<button class="vbtn" data-act="one-make">지금 보는 내용으로 한 페이지 만들기</button></div><div class="pinfo"><span class="pi-t">위에서 내용을 골라 확인한 뒤 버튼을 누르면, 그 내용 하나로 사이트가 정리되고 담당자 칸은 모두 사라집니다.</span></div>`}
   const v=Cloud.versions[ui.vid];
   const chip=([k,x])=>`<button class="pchip ${k===ui.vid?'on':''} ${x.vtype==='final'?'fin':''}" data-act="ver" data-vid="${k}" title="${x.at?'마지막 저장 '+fmtAt(x.at):''}">${x.vtype==='final'?'<span class="pc-f" aria-hidden="true"></span>':''}${esc(verLabel(x))}${x.vtype==='final'&&x.status==='draft'?'<small>초안</small>':''}</button>`;
   const ps=personals(),fs=finals();
@@ -2745,6 +2750,11 @@ async function act(el){
   case 'dd':ui.dd=!ui.dd;render();break;
   case 'theme':{const r=document.documentElement;const cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(THEME,n)}catch(e){}break}
   case 'undo':undo();break;
+  case 'one-make':{if(!baseCan('perm')||Cloud.versions.main)return;const v=Cloud.versions[ui.vid];if(!v)return;
+    if(!(await ask('이 내용으로 한 페이지를 만들까요?',`지금 보고 있는 '${esc(verLabel(v))}' 내용이 사이트의 유일한 내용이 됩니다. 담당자 칸과 통합 비교는 사라지고, 기존 담당자별 내용은 지우지 않고 보관만 됩니다.`,'한 페이지 만들기')))return;
+    if(dirty)persist();const now=Date.now();
+    try{await vdoc('ver_main').set({kind:'ver',vtype:'main',title:'홍대 로드맵',ownerName:'홍대 로드맵',data:Cloud.loadedVid===ui.vid?verStr():v.data,from:ui.vid,created:now,at:now,by:myName()})}catch(e){toast(errText(e));return}
+    ui.vid='main';Cloud.loadedVid=null;if(ui.menu==='__merge')ui.menu=null;toast('한 페이지로 정리했습니다');break}
   case 'cd-open':cdOpen(el.dataset.q);break;
   case 'tt-dept':ui.ttD=+el.dataset.i;ui.ttHl=null;render();break;
   case 'tt-day':ui.ttDay=el.dataset.v;render();break;
