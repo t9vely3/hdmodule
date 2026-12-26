@@ -1636,6 +1636,46 @@ html.cd-lock{overflow:hidden}
 .k-art .gcourse:nth-child(even){transform:rotate(.4deg)}.k-art .gcourse:nth-child(odd){transform:rotate(-.3deg)}
 .k-art .ktag{color:#0F8F7A;font-style:italic}.k-art .gc-h{color:#0F8F7A!important}
 .k-art .kgrp{background:#F1F7F5;color:#0F8F7A}
+/* ===== 연한 분위기 배경 ===== */
+html{scroll-behavior:smooth}
+:root:not([data-theme="dark"]) body{background:#F2F1FA!important}
+:root:not([data-theme="dark"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 620px at 8% -5%,rgba(124,108,255,.20),transparent 62%),radial-gradient(900px 600px at 100% 12%,rgba(236,72,153,.13),transparent 58%),radial-gradient(1000px 700px at 45% 108%,rgba(16,185,129,.12),transparent 60%),radial-gradient(rgba(67,56,202,.07) 1px,transparent 1.2px) 0 0/22px 22px}
+:root:not([data-theme="dark"]) .site,:root:not([data-theme="dark"]) .site main{background:transparent!important}
+/* ===== 위쪽 메뉴: 설명 빼고 메뉴 크게 ===== */
+.site>.head{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:margin .35s ease,box-shadow .35s ease,border-radius .35s ease}
+.site>.head .logo .mk,.site>.head .logo .ls{display:none!important}
+.site>.head .logo .lt{font-size:19px!important;font-weight:900!important;letter-spacing:-.03em;white-space:nowrap}
+.site>.head .wrap{padding:10px 14px 10px 26px!important;gap:18px}
+.site>.head .menu{gap:2px!important;flex-wrap:wrap}
+.site>.head .menu button{font-size:15px!important;font-weight:700!important;padding:9px 14px!important;letter-spacing:-.02em!important;white-space:nowrap}
+.site>.head .menu button.on{font-weight:900!important}
+body.k-scrolled .site>.head{margin-top:8px;box-shadow:0 14px 34px -14px rgba(67,56,202,.6)}
+@media (max-width:1500px){.site>.head .menu button{font-size:14px!important;padding:8px 10px!important}}
+/* ===== 칸이 부드럽게 나타나기 ===== */
+.k-rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease var(--kd,0ms),transform .55s cubic-bezier(.2,.7,.2,1) var(--kd,0ms)}
+.k-rv.k-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.k-rv{opacity:1;transform:none;transition:none}}
+:root:not([data-theme="dark"]) body{background:#ECEAF8!important}
+:root:not([data-theme="dark"]) body::before{background:radial-gradient(1100px 650px at 6% -4%,rgba(124,108,255,.30),transparent 62%),radial-gradient(950px 620px at 100% 10%,rgba(236,72,153,.20),transparent 58%),radial-gradient(1100px 760px at 40% 105%,rgba(16,185,129,.17),transparent 60%),radial-gradient(800px 500px at 85% 70%,rgba(99,102,241,.12),transparent 60%),radial-gradient(rgba(67,56,202,.09) 1px,transparent 1.3px) 0 0/22px 22px}
+.gtitle{margin-bottom:14px!important}
+:root:not([data-theme="dark"]) body{background:#EDEBF8!important}
+:root:not([data-theme="dark"]) body::before{background:radial-gradient(700px 520px at -4% 52%,rgba(124,108,255,.30),transparent 65%),radial-gradient(700px 520px at 104% 40%,rgba(236,72,153,.22),transparent 65%),radial-gradient(900px 520px at 50% 112%,rgba(16,185,129,.20),transparent 65%),radial-gradient(900px 500px at 50% -10%,rgba(99,102,241,.18),transparent 65%),radial-gradient(rgba(67,56,202,.11) 1px,transparent 1.3px) 0 0/22px 22px}
+/* ===== 시간표: 칸을 꽉 채우고 선은 일정하게 ===== */
+.site .tt .tt-m{padding:6px 4px 5px!important}
+.site .tt .tt-m b{font-size:13.5px!important;line-height:1.2!important}
+.site .tt .tt-m small{font-size:9.5px!important;margin-top:1px!important;letter-spacing:-.02em}
+.site .tt .tt-d{padding:4px 0!important;font-size:11px!important;line-height:1.2!important}
+.site .tt td.tt-c{padding:0!important;height:64px;vertical-align:middle}
+.site .tt td.tt-c>.tt-e{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:32px;padding:4px 6px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;background:#fff!important}
+.site .tt td.tt-c>.tt-e:only-of-type{min-height:64px}
+.site .tt td.tt-c>.tt-e+.tt-e{border-top:1px solid #E3E7EC!important;margin-top:0!important}
+.site .tt td.tt-c>.tt-e.st{background:#E3F4EA!important}
+.site .tt td.tt-c>.tt-e.hl,.site .tt td.tt-c>.tt-e.hov{background:#FFF0B3!important}
+.site .tt td.tt-c>.tt-e .tt-t{background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-size:12px!important;line-height:1.3!important}
+.site .tt td.tt-c>.tt-e .tt-n{font-size:10px!important;line-height:1.2!important}
+.site .tt td.tt-c>.tt-e .tt-t:empty,.site .tt td.tt-c>.tt-e .tt-n:empty{display:none}
+.site .editing .tt td.tt-c>.tt-e .tt-t:empty,.site .editing .tt td.tt-c>.tt-e .tt-n:empty{display:block}
+.site .tt td.tt-c>.tt-plus{margin:2px auto!important}
 
 </style>
 </head>
@@ -2068,7 +2108,7 @@ function render(){
 function header(vis){
   const u=curUser(),r=curRole(),ce=can('edit')||can('menus');
   const seen={};const one=m=>`<button class="${ui.menu===m.id?'on':''}" style="--mc:${esc(menuColor(m))}" data-act="nav" data-id="${m.id}">${esc(menuName(m))}${(m.hiddenFor||[]).length?'<span class="lockt">제한</span>':''}</button>`;
-  const links=vis.map(m=>{const g=(m.group||'').trim();if(!g)return one(m);if(seen[g])return '';seen[g]=1;const items=vis.filter(x=>(x.group||'').trim()===g);const on=items.some(x=>x.id===ui.menu);
+  const links=kNavSort(vis).map(m=>{const g=(m.group||'').trim();if(!g)return one(m);if(seen[g])return '';seen[g]=1;const items=vis.filter(x=>(x.group||'').trim()===g);const on=items.some(x=>x.id===ui.menu);
     return `<div class="mg"><button class="${on?'on':''}" data-act="gdd" data-g="${esc(g)}" aria-expanded="${ui.gdd===g}">${esc(g)}<span class="mg-c">${items.length}</span><span aria-hidden="true" class="mg-ar">▾</span></button>${ui.gdd===g?`<div class="dd-menu">${items.map(x=>`<button data-act="nav" data-id="${x.id}" class="${x.id===ui.menu?'cur':''}"><span class="mdot" style="background:${esc(menuColor(x))}"></span>${esc(menuName(x))}</button>`).join('')}</div>`:''}</div>`}).join('')
     +(Cloud.on&&!Cloud.needSetup&&Cloud.ready&&!isPending()&&vis.length&&!Cloud.versions.main?`<button class="mnav ${ui.menu==='__merge'?'on':''}" data-act="nav" data-id="__merge">통합 비교</button>`:'')+(E()&&can('menus')?`<button class="menu-add" data-act="add-menu" title="메뉴 추가" aria-label="메뉴 추가">＋</button>`:'');
   const ib=(act,icon,label,extra,on)=>`<button class="ibtn ${on?'on':''}" data-act="${act}" ${extra||''} title="${label}" aria-label="${label}">${ico(icon)}</button>`;
@@ -2258,6 +2298,11 @@ function kTag(k,i,c){const nn=String(i+1).padStart(2,'0'),hh=kHrs(c);
 function kGroup(k,c){if(c.group&&String(c.group).trim())return String(c.group).trim();
   if(['media','graphic','space','cg'].includes(k)){const t=(c.title||'')+' '+(c.old||'');return /3D|블렌더|모델링|마야|언리얼|후디니|지브러시|스케치업|맥스|라이노|C4D|시네마/i.test(t)?'3D':'2D'}return '전체 과정'}
 function kFolded(fk){if(E())return false;const v=(ui.kf||{})[fk];return v===undefined?!ui.kall:v}
+const K_MAIN=['media','web','graphic','space','cg'];
+function kColOrder(st){return st.map((s,i)=>i).sort((a,b)=>(K_MAIN.includes(stKind(st[a]))?0:1)-(K_MAIN.includes(stKind(st[b]))?0:1)||a-b)}
+function kNavSort(vis){let st=[];try{const ri=rmIdx();if(ri>=0)st=S.menus[ri].studios||[]}catch(e){}
+  const key=m=>{if(m.type==='timetable')return 3;if(m.type!=='doc')return 0;const s=st.find(x=>x.id===m.studioId)||{name:m.name||''};return K_MAIN.includes(stKind(s))?1:2};
+  return vis.map((m,i)=>[m,i]).sort((a,b)=>key(a[0])-key(b[0])||a[1]-b[1]).map(x=>x[0])}
 function kFoot(k,i,c){if(k!=='space')return '';return `<div class="k-tblk" aria-hidden="true"><span>A-${100+i+1}</span><span>${kHrs(c)||'—'}</span><span>1:100</span></div>`}
 /* ---------- 전체 로드맵 : 파운데이션 → 스튜디오 칸 가로 보드 ---------- */
 function roadmap(m,p){
@@ -2268,7 +2313,7 @@ function roadmap(m,p){
   const fc=m.foundation.cards.map((c,i)=>{const q=`${fq}.cards.${i}`;
     return `<div class="gfcard has-tools">${tools(fq+'.cards',i)}<div class="gf-t">${T(q+'.title','span','','이름',{keep:1})}${okMark(q,c)}</div>${T(q+'.tag','div','gf-tag','영문 구분')}${T(q+'.old','div','g-old','기존 과정명')}${T(q+'.hours','span','g-hrs','시수')}${T(q+'.desc','p','g-desc','설명')}${T(q+'.desc2','p','g-desc2','보충 설명')}</div>`}).join('');
   const _gIdx=m.studios.findIndex(x=>stKind(x)==='graphic'),_mgOf={};m.studios.forEach((x,xi)=>{if(stKind(x)==='art'&&_gIdx>=0)_mgOf[xi]=_gIdx});
-  const cols=m.studios.map((s,si)=>{const q=`${p}.studios.${si}`;let lastG=null;const k=stKind(s);if(_mgOf[si]!==undefined)return '';
+  const cols=kColOrder(m.studios).map(si=>{const s=m.studios[si];const q=`${p}.studios.${si}`;let lastG=null;const k=stKind(s);if(_mgOf[si]!==undefined)return '';
     const _src=[si,...Object.keys(_mgOf).map(Number).filter(x=>_mgOf[x]===si)],_ord=[];_src.forEach(xi=>(m.studios[xi].courses||[]).forEach((c,ci)=>_ord.push([xi,ci])));
     const _kg=(xi,c)=>xi===si?kGroup(k,c):((c.group&&String(c.group).trim())||m.studios[xi].name||'아트웍');
     if(!E()){const _r=[];_ord.forEach(([xi,ci])=>{const g=_kg(xi,m.studios[xi].courses[ci]);if(!_r.includes(g))_r.push(g)});_ord.sort((a,b)=>_r.indexOf(_kg(a[0],m.studios[a[0]].courses[a[1]]))-_r.indexOf(_kg(b[0],m.studios[b[0]].courses[b[1]])))}
@@ -3256,5 +3301,11 @@ window.addEventListener('hashchange',()=>{const h=decodeURIComponent(location.ha
 load();cloudInit();if(!Cloud.on){Cloud.authKnown=true;Cloud.ready=true;loadHistIdx()}render();
 })();
 </script>
-</body>
+<script>
+(function(){var t=0;function onS(){if(t)return;t=requestAnimationFrame(function(){t=0;document.body.classList.toggle('k-scrolled',(window.scrollY||0)>40)})}
+window.addEventListener('scroll',onS,{passive:true});onS();
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('k-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.04});
+function scan(){document.querySelectorAll('.gcol:not(.k-rv),.gfound:not(.k-rv)').forEach(function(el,i){el.classList.add('k-rv');el.style.setProperty('--kd',(i%6)*60+'ms');io.observe(el)})}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
+</script></body>
 </html>
