@@ -1676,6 +1676,23 @@ body.k-scrolled .site>.head{margin-top:8px;box-shadow:0 14px 34px -14px rgba(67,
 .site .tt td.tt-c>.tt-e .tt-t:empty,.site .tt td.tt-c>.tt-e .tt-n:empty{display:none}
 .site .editing .tt td.tt-c>.tt-e .tt-t:empty,.site .editing .tt td.tt-c>.tt-e .tt-n:empty{display:block}
 .site .tt td.tt-c>.tt-plus{margin:2px auto!important}
+/* 시간표 로테이션 칸 */
+.site .tt th.tt-rot{position:sticky;left:0;z-index:2;background:#F7F6FD!important;width:150px;min-width:150px;max-width:150px;padding:8px 10px!important;text-align:center;vertical-align:middle;font-size:12px;font-weight:600;line-height:1.5;color:#3B3870;word-break:keep-all;border-right:1px solid #E3E7EC!important}
+.site .tt th.tt-slot{left:150px!important;width:118px!important;min-width:118px!important;max-width:118px!important;text-align:center!important;vertical-align:middle!important}
+.site .tt th.tt-slot b{font-size:13.5px}
+.site .tt .tt-corner.tt-rot-h{left:0!important;width:150px!important;min-width:150px!important;border-right:1px solid #E3E7EC!important}
+.site .tt .tt-corner.tt-time-h{left:150px!important;width:118px!important;min-width:118px!important}
+/* 시간표: 낱말 중간에서 줄이 끊기지 않게, 칸 크기 통일 */
+.site .tt td.tt-c>.tt-e .tt-t,.site .tt td.tt-c>.tt-e .tt-n,.site .tt th.tt-rot{word-break:keep-all!important;overflow-wrap:anywhere!important;text-wrap:balance;white-space:normal!important}
+.site .tt td.tt-c{width:104px!important;min-width:104px!important;max-width:104px!important}
+.site .tt .tt-d{width:104px!important;min-width:104px!important;max-width:104px!important}
+.site .tt td.tt-c>.tt-e{padding:4px 5px!important}
+.site .tt th.tt-rot{width:190px!important;min-width:190px!important;max-width:190px!important;font-size:11.5px!important;text-wrap:wrap!important}
+.site .tt th.tt-slot{left:190px!important}
+.site .tt .tt-corner.tt-rot-h{width:190px!important;min-width:190px!important}
+.site .tt .tt-corner.tt-time-h{left:190px!important}
+.site .tt th.tt-rot .rl{display:block;white-space:nowrap}
+.site .tt th.tt-rot .rl+.rl{margin-top:2px}
 
 </style>
 </head>
@@ -2881,7 +2898,7 @@ function ttPage(m,p){
     return `<th colspan="${days.length}" class="tt-m ${mo.y?'y':''}">${mo.y?'<i class="tt-yr">28년도</i>':''}${T(`${p}.months.${mi}.m`,'b','','달',{keep:1})}${T(`${p}.months.${mi}.s`,'small','','개강 · 종강')}${link}</th>`}).join('');
   const head2=m.months.map((mo,mi)=>days.map(k=>`<th class="tt-d ${k} ${mo.y?'y':''} ${mi%2?'alt':''}">${k==='a'?'월수':'화목'}</th>`).join('')).join('');
   const body=m.slots.map((s,si)=>{const r=d.rows[si],rq=`${q}.rows.${si}`;
-    return `<tr><th class="tt-slot" scope="row">${T(`${p}.slots.${si}.time`,'b','','시간',{keep:1})}${T(rq+'.note','small','','시간대 메모')}</th>${m.months.map((mo,mi)=>days.map(k=>{const sr=ttSrc(m,mi),c=r.cells[sr],cq=`${rq}.cells.${sr}.${k}`,list=c[k]||[];
+    return `<tr><th class="tt-rot" scope="row">${E()?T(rq+'.note','span','','로테이션 (예: 영상편집-유크리(월수))'):String(r.note||'').split(/\s*·\s*/).filter(Boolean).map(x=>`<span class="rl">${esc(x)}</span>`).join('')}</th><th class="tt-slot" scope="row">${T(`${p}.slots.${si}.time`,'b','','시간',{keep:1})}</th>${m.months.map((mo,mi)=>days.map(k=>{const sr=ttSrc(m,mi),c=r.cells[sr],cq=`${rq}.cells.${sr}.${k}`,list=c[k]||[];
       return `<td class="tt-c ${k} ${mo.y?'y':''} ${sr!==mi?'fl':''} ${list.length?'':'empty'}">${list.map((e,ei)=>{const eq=`${cq}.${ei}`;
         const st=ttIsStart(e);return `<div class="tt-e ${st?'st':''} ${hl&&hl===e.t?'hl':''}" data-k="${esc(e.t)}">${T(eq+'.t','span','tt-t','과목',{keep:1})}${T(eq+'.n','span','tt-n','메모')}${E()?`<button class="tt-sb ${st?'on':''}" data-act="tt-start" data-q="${eq}" title="시작 단계 표시 켜기/끄기">1단계</button>`:''}${E()?`<button class="tt-x" data-act="tt-del" data-q="${cq}" data-i="${ei}" title="이 과목 빼기" aria-label="이 과목 빼기">✕</button>`:''}</div>`}).join('')}${E()?`<button class="tt-plus" data-act="tt-add" data-q="${cq}" title="과목 넣기" aria-label="과목 넣기">＋</button>`:''}</td>`}).join('')).join('')}</tr>`}).join('');
   const where=hl&&uniq.includes(hl)?ttWhere(m,d,hl):null;
@@ -2892,7 +2909,7 @@ function ttPage(m,p){
      <div class="seg tt-seg" role="group" aria-label="반 고르기">${seg}</div>
    </div>
    <div class="tt-scroll" id="board" tabindex="0" aria-label="시간표, 좌우로 스크롤"><table class="tt ${hl?'has-hl':''} ${day!=='all'?'one':''}">
-     <thead><tr><th class="tt-corner" rowspan="2">수업시간</th>${head1}</tr><tr>${head2}</tr></thead>
+     <thead><tr><th class="tt-corner tt-rot-h" rowspan="2">로테이션</th><th class="tt-corner tt-time-h" rowspan="2">수업시간</th>${head1}</tr><tr>${head2}</tr></thead>
      <tbody>${body}</tbody></table></div>
    ${hbar()}
    ${uniq.length?`<div class="tt-under"><div class="tt-legend"><span class="tt-key"><i></i>시작 단계(1단계)</span><span class="tt-lg-l">과목을 누르면 열리는 때가 표시됩니다</span>${chips}${hl?`<button class="tt-clear" data-act="tt-hl" data-t="">표시 끄기</button>`:''}</div>
